@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aahaar-Rescue | Live Food Rescue Portal (v2)</title>
+  <title>Aahaar-Rescue | Live Food Rescue Portal (v3)</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 0; color: #222; }
     header { background: #1b5e20; color: white; padding: 16px; text-align: center; }
@@ -34,7 +34,7 @@
 <body>
 
 <header>
-  <h1>🍲 Aahaar-Rescue (Live Cloud Portal v2)</h1>
+  <h1>🍲 Aahaar-Rescue (Live Cloud Portal v3)</h1>
   <p>Request → Confirm → Pickup & Photo Proof → Live Donor Display</p>
 </header>
 
@@ -65,7 +65,7 @@
     <div id="statusBanner"></div>
 
     <button type="button" class="btn btn-whatsapp" onclick="openWhatsApp()">💬 Send Location via WhatsApp Web</button>
-    <button type="button" class="btn btn-copy" onclick="copyWhatsAppMsg()">📋 Copy WhatsApp Message & Location (If Blocked)</button>
+    <button type="button" class="btn btn-copy" onclick="copyWhatsAppMsg()">📋 Copy WhatsApp Message & Location</button>
   </div>
 
   <!-- TAB 2: RESCUE TEAM PANEL -->
@@ -90,7 +90,7 @@
 <script>
   var requestsData = [];
   try {
-    requestsData = JSON.parse(localStorage.getItem('aahaar_requests_v2') || '[]');
+    requestsData = JSON.parse(localStorage.getItem('aahaar_requests_v3') || '[]');
   } catch (e) {
     requestsData = [];
   }
@@ -153,7 +153,7 @@
 
   function saveData() {
     try {
-      localStorage.setItem('aahaar_requests_v2', JSON.stringify(requestsData));
+      localStorage.setItem('aahaar_requests_v3', JSON.stringify(requestsData));
     } catch (e) {}
     renderAll();
   }
@@ -187,13 +187,13 @@
     document.getElementById('phone').value = "";
     document.getElementById('foodDetails').value = "";
 
-    setTimeout(function() { showTab('team'); }, 700);
+    setTimeout(function() { showTab('team'); }, 600);
   }
 
   function confirmPickup(id) {
     for (var i = 0; i < requestsData.length; i++) {
-      if (requestsData.item(i).id === id) {
-        requestsData.item(i).status = "Confirmed";
+      if (requestsData[i].id === id) {
+        requestsData[i].status = "Confirmed";
       }
     }
     saveData();
@@ -201,7 +201,7 @@
 
   function uploadProof(id, input) {
     if (!input.files || input.files.length === 0) return;
-    var file = input.files.item(0);
+    var file = input.files[0];
     var reader = new FileReader();
     reader.onload = function(event) {
       var img = new Image();
@@ -216,9 +216,9 @@
         var compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
 
         for (var i = 0; i < requestsData.length; i++) {
-          if (requestsData.item(i).id === id) {
-            requestsData.item(i).status = "Delivered";
-            requestsData.item(i).photoUrl = compressedBase64;
+          if (requestsData[i].id === id) {
+            requestsData[i].status = "Delivered";
+            requestsData[i].photoUrl = compressedBase64;
           }
         }
         saveData();
@@ -237,12 +237,12 @@
     donorFeed.innerHTML = "";
 
     if (requestsData.length === 0) {
-teamList.innerHTML = "No requests yet. Submit one in Tab 1!";
+      teamList.innerHTML = "<div class='card'>No requests yet. Submit one in Tab 1!</div>";
 donorFeed.innerHTML = "No active donations yet.";
 return;
 }
 for (var i = 0; i < requestsData.length; i++) {
-var data = requestsData.item(i);
+var data = requestsData[i];
 var mapLink = data.location && data.location.indexOf("http") === 0
 ? '📍 Open Google Maps'
 : (data.location || 'Not provided');
@@ -268,4 +268,4 @@ donorFeed.innerHTML +=
 '';
 }
 }
-renderAll();v2
+renderAll();
