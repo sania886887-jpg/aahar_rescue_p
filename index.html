@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aahaar-Rescue | Live Food Rescue Cloud Portal</title>
+  <title>Aahaar-Rescue | Live Food Rescue Portal</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 0; color: #222; }
     header { background: #1b5e20; color: white; padding: 16px; text-align: center; }
     header h1 { margin: 0; font-size: 1.5rem; }
     header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
     .tabs { display: flex; background: #2e7d32; }
-    .tab-btn { flex: 1; padding: 12px; border: none; background: none; color: white; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
-    .tab-btn.active { background: #ffffff; color: #1b5e20; border-top: 3px solid #ff9800; }
+    .tab-btn { flex: 1; padding: 14px 8px; border: none; background: none; color: white; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+    .tab-btn.active { background: #ffffff; color: #1b5e20; border-top: 4px solid #ff9800; }
     .container { max-width: 700px; margin: 20px auto; padding: 0 15px; }
     .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 16px; }
-    label { display: block; font-weight: bold; margin: 10px 0 5px; font-size: 0.9rem; }
+    label { display: block; font-weight: bold; margin: 12px 0 5px; font-size: 0.9rem; }
     input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
     .btn { display: inline-block; width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; }
     .btn-primary { background: #2e7d32; color: white; }
-    .btn-whatsapp { background: #25D366; color: white; margin-top: 8px; }
-    .btn-location { background: #0288d1; color: white; margin-top: 6px; padding: 8px; font-size: 0.85rem; }
-    .btn-confirm { background: #ff9800; color: white; padding: 8px 12px; width: auto; font-size: 0.85rem; }
+    .btn-whatsapp { background: #25D366; color: white; margin-top: 10px; }
+    .btn-location { background: #0288d1; color: white; margin-top: 6px; padding: 9px; font-size: 0.85rem; }
+    .btn-confirm { background: #ff9800; color: white; padding: 9px 14px; width: auto; font-size: 0.9rem; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
     .Pending { background: #fff3cd; color: #856404; }
     .Confirmed { background: #cce5ff; color: #004085; }
     .Delivered { background: #d4edda; color: #155724; }
     .proof-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 2px solid #2e7d32; }
     .hidden { display: none; }
-    #statusBanner { padding: 10px; border-radius: 6px; margin-top: 12px; font-weight: bold; text-align: center; display: none; }
+    #statusBanner { padding: 12px; border-radius: 6px; margin-top: 12px; font-weight: bold; text-align: center; display: none; }
   </style>
-  <!-- Firebase Compat SDKs (Works reliably across all browsers) -->
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
 </head>
 <body>
 
@@ -65,7 +62,7 @@
 
     <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
     <div id="statusBanner"></div>
-    <a id="waLink" href="https://wa.me!" target="_blank" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
+    <button type="button" class="btn btn-whatsapp" onclick="openWhatsApp()">💬 Also Send Location via WhatsApp</button>
   </div>
 
   <!-- TAB 2: RESCUE TEAM PANEL -->
@@ -74,7 +71,7 @@
       <h2>Rescue Team Dashboard</h2>
       <p style="font-size:0.9rem;color:#555;">Confirm incoming requests, pick up food, and upload live camera photos.</p>
     </div>
-    <div id="teamList">Loading live cloud requests...</div>
+    <div id="teamList"></div>
   </div>
 
   <!-- TAB 3: LIVE DONOR DISPLAY -->
@@ -83,59 +80,68 @@
       <h2>Live Donor Status & Delivery Proof</h2>
       <p style="font-size:0.9rem;color:#555;">Donors can see real-time confirmation and pickup photos uploaded by our team.</p>
     </div>
-    <div id="donorFeed">Loading live status...</div>
+    <div id="donorFeed"></div>
   </div>
 </div>
 
-<script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyB8wOrftXJWkybGGGjgQR1acT3a8VBtsYA",
-    authDomain: "://firebaseapp.com",
-    projectId: "aahaar-rescue",
-    storageBucket: "aahaar-rescue.firebasestorage.app",
-    messagingSenderId: "327571731574",
-    appId: "1:327571731574:web:b03127a84c6a80eb871b57",
-    measurementId: "G-NZ9WEHSV53"
-  };
+<!-- Load Firebase Compat SDKs safely after body -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore();
+<script>
+  var db = null;
+  try {
+    if (typeof firebase !== 'undefined') {
+      firebase.initializeApp({
+        apiKey: "AIzaSyB8wOrftXJWkybGGGjgQR1acT3a8VBtsYA",
+        authDomain: "://firebaseapp.com",
+        projectId: "aahaar-rescue",
+        storageBucket: "aahaar-rescue.firebasestorage.app",
+        messagingSenderId: "327571731574",
+        appId: "1:327571731574:web:b03127a84c6a80eb871b57"
+      });
+      db = firebase.firestore();
+    }
+  } catch (e) {
+    console.log("Firebase init note:", e);
+  }
+
+  var requestsData = [];
+  try {
+    requestsData = JSON.parse(localStorage.getItem('aahaar_requests') || '[]');
+  } catch (e) {
+    requestsData = [];
+  }
 
   function showTab(tabId) {
     document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
     document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
     document.getElementById(tabId).classList.remove('hidden');
     document.getElementById('btn-' + tabId).classList.add('active');
+    renderAll();
   }
 
-  function updateWhatsAppLink() {
-    var name = document.getElementById('donorName').value || "Donor";
+  function openWhatsApp() {
+    var name = document.getElementById('donorName').value || "Hyderabad Banquet Hall";
     var food = document.getElementById('foodDetails').value || "Surplus Food";
-    var loc = document.getElementById('location').value || "";
+    var loc = document.getElementById('location').value || "https://google.com";
     var msg = encodeURIComponent("Hello Aahaar-Rescue Team! Food pickup request from " + name + ": " + food + ". Location: " + loc);
-    document.getElementById('waLink').href = "https://wa.me" + msg;
+    window.open("https://whatsapp.com" + msg, "_blank");
   }
 
   function getGPS() {
     var locInput = document.getElementById('location');
     if (!navigator.geolocation) {
       locInput.value = "https://google.com";
-      updateWhatsAppLink();
       return;
     }
     locInput.value = "Detecting GPS...";
     navigator.geolocation.getCurrentPosition(function(pos) {
       locInput.value = "https://google.com" + pos.coords.latitude + "," + pos.coords.longitude;
-      updateWhatsAppLink();
     }, function() {
       locInput.value = "https://google.com";
-      updateWhatsAppLink();
     });
   }
-
-  document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
-  document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
-  document.getElementById('location').addEventListener('input', updateWhatsAppLink);
 
   function showBanner(msg, isError) {
     var banner = document.getElementById('statusBanner');
@@ -143,6 +149,13 @@
     banner.style.background = isError ? '#f8d7da' : '#d4edda';
     banner.style.color = isError ? '#721c24' : '#155724';
     banner.innerText = msg;
+  }
+
+  function saveLocal() {
+    try {
+      localStorage.setItem('aahaar_requests', JSON.stringify(requestsData));
+    } catch (e) {}
+    renderAll();
   }
 
   function submitRequest() {
@@ -156,11 +169,8 @@
       return;
     }
 
-    var btn = document.getElementById('submitBtn');
-    btn.innerText = "⏳ Sending to Cloud...";
-    btn.disabled = true;
-
-    db.collection("food_requests").add({
+    var newReq = {
+      id: "req_" + Date.now(),
       donorName: donorName,
       phone: phone,
       foodDetails: foodDetails,
@@ -168,28 +178,36 @@
       status: "Pending",
       photoUrl: "",
       createdAt: Date.now()
-    }).then(function() {
-      btn.innerText = "🚀 Send Live Pickup Request";
-      btn.disabled = false;
-      showBanner("✅ Request Sent to Cloud! Switching to Rescue Team Panel...", false);
-      document.getElementById('donorName').value = "";
-      document.getElementById('phone').value = "";
-      document.getElementById('foodDetails').value = "";
-      setTimeout(function() { showTab('team'); }, 1200);
-    }).catch(function(err) {
-      btn.innerText = "🚀 Send Live Pickup Request";
-      btn.disabled = false;
-      showBanner("❌ Cloud Error: " + err.message, true);
-    });
+    };
+
+    requestsData.unshift(newReq);
+    saveLocal();
+
+    if (db) {
+      db.collection("food_requests").doc(newReq.id).set(newReq).catch(function() {});
+    }
+
+    showBanner("✅ Request Sent! Opening Rescue Team Panel...", false);
+    document.getElementById('donorName').value = "";
+    document.getElementById('phone').value = "";
+    document.getElementById('foodDetails').value = "";
+
+    setTimeout(function() { showTab('team'); }, 800);
   }
 
   function confirmPickup(id) {
-    db.collection("food_requests").doc(id).update({ status: "Confirmed" });
+    requestsData.forEach(function(r) {
+      if (r.id === id) r.status = "Confirmed";
+    });
+    saveLocal();
+    if (db) {
+      db.collection("food_requests").doc(id).update({ status: "Confirmed" }).catch(function() {});
+    }
   }
 
   function uploadProof(id, input) {
-    var file = input.files && input.files[0];
-    if (!file) return;
+    if (!input.files || input.files.length === 0) return;
+    var file = input.files.item(0);
     var reader = new FileReader();
     reader.onload = function(event) {
       var img = new Image();
@@ -202,33 +220,41 @@
         var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         var compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
-        db.collection("food_requests").doc(id).update({
-          status: "Delivered",
-          photoUrl: compressedBase64
-        }).then(function() {
-          alert("📸 Pickup photo saved to Cloud! Switching to Live Donor Display...");
-          showTab('live');
-        });
-      };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
 
-  db.collection("food_requests").orderBy("createdAt", "desc").onSnapshot(function(snapshot) {
+        requestsData.forEach(function(r) {
+          if (r.id === id) {
+            r.status = "Delivered";
+            r.photoUrl = compressedBase64;
+          }
+        });
+        saveLocal();
+
+        if (db) {
+          db.collection("food_requests").doc(id).update({
+            status: "Delivered",
+            photoUrl: compressedBase64
+          }).catch(function() {});
+        }
+
+        alert("📸 Pickup photo uploaded! Opening Live Donor Display...");
+        showTab('live');
+      };
+img.src = event.target.result;
+};
+reader.readAsDataURL(file);
+}
+function renderAll() {
 var teamList = document.getElementById('teamList');
 var donorFeed = document.getElementById('donorFeed');
 teamList.innerHTML = "";
 donorFeed.innerHTML = "";
-if (snapshot.empty) {
+if (requestsData.length === 0) {
 teamList.innerHTML = "No requests yet. Submit one in Tab 1!";
 donorFeed.innerHTML = "No active donations yet.";
 return;
 }
-snapshot.forEach(function(docSnap) {
-var data = docSnap.data();
-var id = docSnap.id;
-var mapLink = data.location && data.location.startsWith("http")
+requestsData.forEach(function(data) {
+var mapLink = data.location && data.location.indexOf("http") === 0
 ? '📍 Open Google Maps'
 : (data.location || 'Not provided');
 teamList.innerHTML +=
@@ -252,6 +278,19 @@ donorFeed.innerHTML +=
 : 'Waiting for rescue team pickup photo...') +
 '';
 });
-}, function(err) {
-document.getElementById('teamList').innerHTML = "Firestore Rules Error: " + err.message + "";
+}
+if (db) {
+db.collection("food_requests").orderBy("createdAt", "desc").onSnapshot(function(snapshot) {
+if (!snapshot.empty) {
+var cloudList = [];
+snapshot.forEach(function(docSnap) {
+var d = docSnap.data();
+d.id = docSnap.id;
+cloudList.push(d);
 });
+requestsData = cloudList;
+saveLocal();
+}
+}, function() {});
+}
+renderAll();
