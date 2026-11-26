@@ -27,7 +27,11 @@
     .Delivered { background: #d4edda; color: #155724; }
     .proof-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 2px solid #2e7d32; }
     .hidden { display: none; }
+    #statusBanner { padding: 10px; border-radius: 6px; margin-top: 12px; font-weight: bold; text-align: center; display: none; }
   </style>
+  <!-- Firebase Compat SDKs (Works reliably across all browsers) -->
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
 </head>
 <body>
 
@@ -37,9 +41,9 @@
 </header>
 
 <div class="tabs">
-  <button type="button" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
-  <button type="button" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
-  <button type="button" class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
+  <button type="button" id="btn-donor" class="tab-btn active" onclick="showTab('donor')">1. Donor Request</button>
+  <button type="button" id="btn-team" class="tab-btn" onclick="showTab('team')">2. Rescue Team Panel</button>
+  <button type="button" id="btn-live" class="tab-btn" onclick="showTab('live')">3. Live Donor Display</button>
 </div>
 
 <div class="container">
@@ -53,13 +57,14 @@
     <input type="tel" id="phone" placeholder="e.g., 9347886887" />
 
     <label>Food Details & Servings</label>
-    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani - 50 plates"></textarea>
+    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani - 50 kgs"></textarea>
 
     <label>Pickup Location (GPS or Google Maps Link)</label>
-    <input type="text" id="location" placeholder="Click button below or paste location" />
+    <input type="text" id="location" placeholder="Click button below or enter address" />
     <button type="button" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
 
-    <button type="button" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
+    <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
+    <div id="statusBanner"></div>
     <a id="waLink" href="https://wa.me!" target="_blank" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
   </div>
 
@@ -82,13 +87,25 @@
   </div>
 </div>
 
-<!-- Standard UI Script (Runs immediately even offline) -->
 <script>
-  function showTab(tabId, btn) {
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8wOrftXJWkybGGGjgQR1acT3a8VBtsYA",
+    authDomain: "://firebaseapp.com",
+    projectId: "aahaar-rescue",
+    storageBucket: "aahaar-rescue.firebasestorage.app",
+    messagingSenderId: "327571731574",
+    appId: "1:327571731574:web:b03127a84c6a80eb871b57",
+    measurementId: "G-NZ9WEHSV53"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  function showTab(tabId) {
     document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
     document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
     document.getElementById(tabId).classList.remove('hidden');
-    btn.classList.add('active');
+    document.getElementById('btn-' + tabId).classList.add('active');
   }
 
   function updateWhatsAppLink() {
@@ -100,123 +117,118 @@
   }
 
   function getGPS() {
+    var locInput = document.getElementById('location');
     if (!navigator.geolocation) {
-      document.getElementById('location').value = "Hyderabad, Telangana";
+      locInput.value = "https://google.com";
       updateWhatsAppLink();
       return;
     }
-    document.getElementById('location').value = "Detecting GPS...";
+    locInput.value = "Detecting GPS...";
     navigator.geolocation.getCurrentPosition(function(pos) {
-      var mapsUrl = "https://google.com" + pos.coords.latitude + "," + pos.coords.longitude;
-      document.getElementById('location').value = mapsUrl;
+      locInput.value = "https://google.com" + pos.coords.latitude + "," + pos.coords.longitude;
       updateWhatsAppLink();
     }, function() {
-      document.getElementById('location').value = "https://google.com17.3850,78.4867";
+      locInput.value = "https://google.com";
       updateWhatsAppLink();
-      alert("Browser blocked GPS, so default Hyderabad location link was added!");
     });
   }
 
   document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
   document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
   document.getElementById('location').addEventListener('input', updateWhatsAppLink);
-</script>
 
-<!-- Firebase Cloud Database Script -->
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp } from "https://gstatic.com";
+  function showBanner(msg, isError) {
+    var banner = document.getElementById('statusBanner');
+    banner.style.display = 'block';
+    banner.style.background = isError ? '#f8d7da' : '#d4edda';
+    banner.style.color = isError ? '#721c24' : '#155724';
+    banner.innerText = msg;
+  }
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyB8wOrftXJWkybGGGjgQR1acT3a8VBtsYA",
-    authDomain: "://firebaseapp.com",
-    projectId: "aahaar-rescue",
-    storageBucket: "aahaar-rescue.firebasestorage.app",
-    messagingSenderId: "327571731574",
-    appId: "1:327571731574:web:b03127a84c6a80eb871b57",
-    measurementId: "G-NZ9WEHSV53"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  window.submitRequest = async function() {
-    const donorName = document.getElementById('donorName').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const foodDetails = document.getElementById('foodDetails').value.trim();
-    const location = document.getElementById('location').value.trim();
+  function submitRequest() {
+    var donorName = document.getElementById('donorName').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var foodDetails = document.getElementById('foodDetails').value.trim();
+    var location = document.getElementById('location').value.trim();
 
     if (!donorName || !foodDetails) {
-      alert("Please enter Donor Name and Food Details.");
+      showBanner("⚠️ Please enter Donor Name and Food Details first.", true);
       return;
     }
 
-    try {
-      await addDoc(collection(db, "food_requests"), {
-        donorName: donorName,
-        phone: phone,
-        foodDetails: foodDetails,
-        location: location,
-        status: "Pending",
-        photoUrl: "",
-        createdAt: serverTimestamp()
-      });
-      alert("✅ Request sent to Cloud! Click '2. Rescue Team Panel' or '3. Live Donor Display' to view it.");
+    var btn = document.getElementById('submitBtn');
+    btn.innerText = "⏳ Sending to Cloud...";
+    btn.disabled = true;
+
+    db.collection("food_requests").add({
+      donorName: donorName,
+      phone: phone,
+      foodDetails: foodDetails,
+      location: location,
+      status: "Pending",
+      photoUrl: "",
+      createdAt: Date.now()
+    }).then(function() {
+      btn.innerText = "🚀 Send Live Pickup Request";
+      btn.disabled = false;
+      showBanner("✅ Request Sent to Cloud! Switching to Rescue Team Panel...", false);
       document.getElementById('donorName').value = "";
       document.getElementById('phone').value = "";
       document.getElementById('foodDetails').value = "";
-    } catch (e) {
-      alert("Cloud Error: " + e.message);
-    }
-  };
+      setTimeout(function() { showTab('team'); }, 1200);
+    }).catch(function(err) {
+      btn.innerText = "🚀 Send Live Pickup Request";
+      btn.disabled = false;
+      showBanner("❌ Cloud Error: " + err.message, true);
+    });
+  }
 
-  window.confirmPickup = async function(id) {
-    await updateDoc(doc(db, "food_requests", id), { status: "Confirmed" });
-  };
+  function confirmPickup(id) {
+    db.collection("food_requests").doc(id).update({ status: "Confirmed" });
+  }
 
-  window.uploadProof = function(id, input) {
-    const file = input.files.item(0);
+  function uploadProof(id, input) {
+    var file = input.files && input.files[0];
     if (!file) return;
-    const reader = new FileReader();
+    var reader = new FileReader();
     reader.onload = function(event) {
-      const img = new Image();
-      img.onload = async function() {
-        const canvas = document.createElement('canvas');
-        const maxWidth = 600;
-        const scale = maxWidth / img.width;
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement('canvas');
+        var maxWidth = 600;
+        var scale = maxWidth / img.width;
         canvas.width = maxWidth;
         canvas.height = img.height * scale;
-        const ctx = canvas.getContext('2d');
+        var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
-        await updateDoc(doc(db, "food_requests", id), {
+        var compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
+        db.collection("food_requests").doc(id).update({
           status: "Delivered",
           photoUrl: compressedBase64
+        }).then(function() {
+          alert("📸 Pickup photo saved to Cloud! Switching to Live Donor Display...");
+          showTab('live');
         });
-        alert("📸 Pickup photo uploaded to Cloud and displayed live to Donor!");
       };
       img.src = event.target.result;
     };
     reader.readAsDataURL(file);
-  };
+  }
 
-  const q = query(collection(db, "food_requests"), orderBy("createdAt", "desc"));
-  onSnapshot(q, function(snapshot) {
-    const teamList = document.getElementById('teamList');
-    const donorFeed = document.getElementById('donorFeed');
-    teamList.innerHTML = "";
-    donorFeed.innerHTML = "";
-
-    if (snapshot.empty) {
-      teamList.innerHTML = "<div class='card'>No requests yet. Submit one in Tab 1!</div>";
-      donorFeed.innerHTML = "<div class='card'>No active donations yet.</div>";
-      return;
-    }
-
-    snapshot.forEach(function(docSnap) {
-      const data = docSnap.data();
-      const id = docSnap.id;
-const mapLink = data.location && data.location.startsWith("http")
+  db.collection("food_requests").orderBy("createdAt", "desc").onSnapshot(function(snapshot) {
+var teamList = document.getElementById('teamList');
+var donorFeed = document.getElementById('donorFeed');
+teamList.innerHTML = "";
+donorFeed.innerHTML = "";
+if (snapshot.empty) {
+teamList.innerHTML = "No requests yet. Submit one in Tab 1!";
+donorFeed.innerHTML = "No active donations yet.";
+return;
+}
+snapshot.forEach(function(docSnap) {
+var data = docSnap.data();
+var id = docSnap.id;
+var mapLink = data.location && data.location.startsWith("http")
 ? '📍 Open Google Maps'
 : (data.location || 'Not provided');
 teamList.innerHTML +=
@@ -240,4 +252,6 @@ donorFeed.innerHTML +=
 : 'Waiting for rescue team pickup photo...') +
 '';
 });
+}, function(err) {
+document.getElementById('teamList').innerHTML = "Firestore Rules Error: " + err.message + "";
 });
