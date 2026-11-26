@@ -37,9 +37,9 @@
 </header>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
-  <button class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
-  <button class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
+  <button type="button" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
+  <button type="button" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
+  <button type="button" class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
 </div>
 
 <div class="container">
@@ -47,20 +47,20 @@
   <div id="donor" class="tab-section card">
     <h2>Submit Surplus Food Request</h2>
     <label>Donor / Venue Name</label>
-    <input type="text" id="donorName" placeholder="e.g., Royal Palace Banquet Hall" />
+    <input type="text" id="donorName" placeholder="e.g., Hyderabad Banquet Hall" />
 
     <label>Contact Number</label>
-    <input type="tel" id="phone" placeholder="e.g., 9876543210" />
+    <input type="tel" id="phone" placeholder="e.g., 9347886887" />
 
     <label>Food Details & Servings</label>
-    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani & Dal - 50 plates (Fresh)"></textarea>
+    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani - 50 plates"></textarea>
 
     <label>Pickup Location (GPS or Google Maps Link)</label>
-    <input type="text" id="location" placeholder="Click button below to auto-fill GPS location" />
+    <input type="text" id="location" placeholder="Click button below or paste location" />
     <button type="button" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
 
     <button type="button" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
-    <a id="waLink" href="#" target="_blank" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
+    <a id="waLink" href="https://wa.me!" target="_blank" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
   </div>
 
   <!-- TAB 2: RESCUE TEAM PANEL -->
@@ -82,6 +82,47 @@
   </div>
 </div>
 
+<!-- Standard UI Script (Runs immediately even offline) -->
+<script>
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
+    document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById(tabId).classList.remove('hidden');
+    btn.classList.add('active');
+  }
+
+  function updateWhatsAppLink() {
+    var name = document.getElementById('donorName').value || "Donor";
+    var food = document.getElementById('foodDetails').value || "Surplus Food";
+    var loc = document.getElementById('location').value || "";
+    var msg = encodeURIComponent("Hello Aahaar-Rescue Team! Food pickup request from " + name + ": " + food + ". Location: " + loc);
+    document.getElementById('waLink').href = "https://wa.me" + msg;
+  }
+
+  function getGPS() {
+    if (!navigator.geolocation) {
+      document.getElementById('location').value = "Hyderabad, Telangana";
+      updateWhatsAppLink();
+      return;
+    }
+    document.getElementById('location').value = "Detecting GPS...";
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      var mapsUrl = "https://google.com" + pos.coords.latitude + "," + pos.coords.longitude;
+      document.getElementById('location').value = mapsUrl;
+      updateWhatsAppLink();
+    }, function() {
+      document.getElementById('location').value = "https://google.com17.3850,78.4867";
+      updateWhatsAppLink();
+      alert("Browser blocked GPS, so default Hyderabad location link was added!");
+    });
+  }
+
+  document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
+  document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
+  document.getElementById('location').addEventListener('input', updateWhatsAppLink);
+</script>
+
+<!-- Firebase Cloud Database Script -->
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
   import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp } from "https://gstatic.com";
@@ -99,73 +140,47 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Tab Switcher
-  window.showTab = (tabId, btn) => {
-    document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.remove('hidden');
-    btn.classList.add('active');
-  };
-
-  // GPS Auto-Detect
-  window.getGPS = () => {
-    if (!navigator.geolocation) return alert("GPS not supported on this browser.");
-    navigator.geolocation.getCurrentPosition(pos => {
-      const mapsUrl = `https://google.com{pos.coords.latitude},${pos.coords.longitude}`;
-      document.getElementById('location').value = mapsUrl;
-      updateWhatsAppLink();
-    }, () => alert("Please allow location permission in your browser."));
-  };
-
-  function updateWhatsAppLink() {
-    const name = document.getElementById('donorName').value || "Donor";
-    const food = document.getElementById('foodDetails').value || "Surplus Food";
-    const loc = document.getElementById('location').value || "";
-    const msg = encodeURIComponent(`Hello Aahaar-Rescue Team! Food pickup request from ${name}: ${food}. Location: ${loc}`);
-    document.getElementById('waLink').href = `https://wa.me{msg}`;
-  }
-  document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
-  document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
-  updateWhatsAppLink();
-
-  // Submit Request to Cloud Firestore
-  window.submitRequest = async () => {
+  window.submitRequest = async function() {
     const donorName = document.getElementById('donorName').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const foodDetails = document.getElementById('foodDetails').value.trim();
     const location = document.getElementById('location').value.trim();
 
-    if (!donorName || !foodDetails) return alert("Please enter Donor Name and Food Details.");
+    if (!donorName || !foodDetails) {
+      alert("Please enter Donor Name and Food Details.");
+      return;
+    }
 
     try {
       await addDoc(collection(db, "food_requests"), {
-        donorName, phone, foodDetails, location,
+        donorName: donorName,
+        phone: phone,
+        foodDetails: foodDetails,
+        location: location,
         status: "Pending",
         photoUrl: "",
         createdAt: serverTimestamp()
       });
-      alert("✅ Request sent to Cloud! Switch to 'Live Donor Display' to track it.");
+      alert("✅ Request sent to Cloud! Click '2. Rescue Team Panel' or '3. Live Donor Display' to view it.");
       document.getElementById('donorName').value = "";
       document.getElementById('phone').value = "";
       document.getElementById('foodDetails').value = "";
     } catch (e) {
-      alert("Error: " + e.message + " (Make sure Firestore Rules are set to allow read, write)");
+      alert("Cloud Error: " + e.message);
     }
   };
 
-  // Confirm Pickup
-  window.confirmPickup = async (id) => {
+  window.confirmPickup = async function(id) {
     await updateDoc(doc(db, "food_requests", id), { status: "Confirmed" });
   };
 
-  // Compress Photo & Save Directly to Free Firestore Cloud
-  window.uploadProof = (id, input) => {
-    const file = input.files;
+  window.uploadProof = function(id, input) {
+    const file = input.files.item(0);
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (event) => {
+    reader.onload = function(event) {
       const img = new Image();
-      img.onload = async () => {
+      img.onload = async function() {
         const canvas = document.createElement('canvas');
         const maxWidth = 600;
         const scale = maxWidth / img.width;
@@ -178,16 +193,15 @@
           status: "Delivered",
           photoUrl: compressedBase64
         });
-        alert("📸 Pickup photo saved to Cloud and displayed live to Donor!");
+        alert("📸 Pickup photo uploaded to Cloud and displayed live to Donor!");
       };
       img.src = event.target.result;
     };
     reader.readAsDataURL(file);
   };
 
-  // Real-time Cloud Listener
   const q = query(collection(db, "food_requests"), orderBy("createdAt", "desc"));
-  onSnapshot(q, (snapshot) => {
+  onSnapshot(q, function(snapshot) {
     const teamList = document.getElementById('teamList');
     const donorFeed = document.getElementById('donorFeed');
     teamList.innerHTML = "";
@@ -199,14 +213,31 @@
       return;
     }
 
-    snapshot.forEach(docSnap => {
+    snapshot.forEach(function(docSnap) {
       const data = docSnap.data();
       const id = docSnap.id;
-      const mapLink = data.location && data.location.startsWith("http") ? `<a href="${data.location}" target="_blank">📍 Open Google Maps</a>` : (data.location || 'Not provided');
-
-      teamList.innerHTML += `
-        <div class="card">
-          <span class="badge ${data.status}">${data.status}</span>
-          <h3>${data.donorName} (${data.phone || 'No phone'})</h3>
-          <p><strong>Food:</strong> ${data.foodDetails}</p>
-          <p><strong>Location:</strong> ${mapLink}</p>
+const mapLink = data.location && data.location.startsWith("http")
+? '📍 Open Google Maps'
+: (data.location || 'Not provided');
+teamList.innerHTML +=
+'' +
+'' + data.status + '' +
+'' + data.donorName + ' (' + (data.phone || 'No phone') + ')' +
+'Food: ' + data.foodDetails + '' +
+'Location: ' + mapLink + '' +
+(data.status === 'Pending' ? '✅ Confirm Pickup' : '') +
+'📸 Upload Pickup / Delivery Photo:' +
+'' +
+(data.photoUrl ? '' : '') +
+'';
+donorFeed.innerHTML +=
+'' +
+'Status: ' + data.status + '' +
+'' + data.donorName + '' +
+'Donated Food: ' + data.foodDetails + '' +
+(data.photoUrl
+? '✅ Live Pickup & Delivery Proof:'
+: 'Waiting for rescue team pickup photo...') +
+'';
+});
+});
