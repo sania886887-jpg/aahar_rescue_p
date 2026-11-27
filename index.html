@@ -9,55 +9,83 @@
     header { background: #1b5e20; color: white; padding: 16px; text-align: center; }
     header h1 { margin: 0; font-size: 1.5rem; }
     header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .lang-bar { margin-top: 10px; }
+    .lang-bar label { display: inline; color: #fff; font-weight: normal; font-size: 0.85rem; }
+    .lang-bar select { width: auto; padding: 6px 10px; border-radius: 6px; color: #222; background: #fff; border: none; font-weight: bold; cursor: pointer; }
     .tabs { display: flex; background: #2e7d32; }
     .tab-btn { flex: 1; padding: 12px; border: none; background: none; color: white; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
     .tab-btn.active { background: #ffffff; color: #1b5e20; border-top: 3px solid #ff9800; }
-    .container { max-width: 700px; margin: 20px auto; padding: 0 15px; }
+    .container { max-width: 700px; margin: 20px auto 80px auto; padding: 0 15px; }
     .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 16px; }
     label { display: block; font-weight: bold; margin: 10px 0 5px; font-size: 0.9rem; }
-    input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; margin-bottom: 4px; }
     .btn { display: inline-block; width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; }
     .btn-primary { background: #2e7d32; color: white; }
     .btn-whatsapp { background: #25D366; color: white; margin-top: 8px; }
     .btn-location { background: #0288d1; color: white; margin-top: 6px; padding: 8px; font-size: 0.85rem; }
-    .btn-confirm { background: #ff9800; color: white; padding: 8px 12px; width: auto; font-size: 0.85rem; margin-top: 10px; }
+    .btn-confirm { background: #ff9800; color: white; padding: 10px; font-size: 0.9rem; margin-top: 10px; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
     .Pending { background: #fff3cd; color: #856404; }
     .Confirmed { background: #cce5ff; color: #004085; }
     .Delivered { background: #d4edda; color: #155724; }
     .proof-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 2px solid #2e7d32; }
     .hidden { display: none; }
+
+    /* Floating Chat Bot Widget */
+    #chatWidget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+    #chatToggleBtn { background: #ff9800; color: white; border: none; padding: 12px 18px; border-radius: 30px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    #chatBox { display: none; width: 320px; height: 400px; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.25); position: absolute; bottom: 50px; right: 0; flex-direction: column; overflow: hidden; border: 1px solid #ddd; }
+    #chatHeader { background: #1b5e20; color: white; padding: 12px; font-weight: bold; text-align: center; }
+    #chatMessages { flex: 1; padding: 12px; overflow-y: auto; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 8px 12px; border-radius: 8px; max-width: 80%; }
+    .bot-msg { background: #e8f5e9; color: #1b5e20; align-self: flex-start; }
+    .user-msg { background: #2e7d32; color: white; align-self: flex-end; }
+    #chatInputArea { display: flex; border-top: 1px solid #ccc; }
+    #chatInput { border: none; padding: 10px; flex: 1; outline: none; border-radius: 0; margin: 0; }
+    #chatSendBtn { background: #2e7d32; color: white; border: none; padding: 0 16px; cursor: pointer; font-weight: bold; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🍲 Aahaar-Rescue (Live Cloud Portal)</h1>
-  <p>Request → Confirm → Pickup & Photo Proof → Live Donor Display</p>
+  <h1 id="mainTitle">🍲 Aahaar-Rescue (Live Cloud Portal)</h1>
+  <p id="mainSubtitle">Request → Confirm → Pickup & Photo Proof → NGO Delivery Display</p>
+  <div class="lang-bar">
+    <label for="langSelect" id="langLabel">Language / भाषा / భాష:</label>
+    <select id="langSelect" onchange="setLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">हिंदी (Hindi)</option>
+      <option value="te">తెలుగు (Telugu)</option>
+    </select>
+  </div>
 </header>
 
 <div class="tabs">
-  <button type="button" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
-  <button type="button" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
-  <button type="button" class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
+  <button type="button" id="tabBtnDonor" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
+  <button type="button" id="tabBtnTeam" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
+  <button type="button" id="tabBtnLive" class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
 </div>
 
 <div class="container">
   <!-- TAB 1: DONOR REQUEST -->
   <div id="donor" class="tab-section card">
-    <h2>Submit Surplus Food Request</h2>
-    <label for="donorName">Donor / Venue Name</label>
-    <input type="text" id="donorName" placeholder="e.g., Hyderabad Banquet Hall" />
+    <h2 id="donorHeading">Submit Surplus Food Request</h2>
 
-    <label for="phone">Contact Number</label>
+    <label for="donorName" id="lblDonorName">Donor / Venue Name</label>
+    <input type="text" id="donorName" placeholder="e.g., Royal Palace Hall" />
+
+    <label for="phone" id="lblPhone">Contact Number</label>
     <input type="tel" id="phone" placeholder="e.g., 9347886887" />
 
-    <label for="foodDetails">Food Details & Servings</label>
-    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani - 50 plates"></textarea>
+    <label for="foodDetails" id="lblFoodDetails">Food Details & Servings</label>
+    <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani 20 kgs, Kheer 5 kgs"></textarea>
 
-    <label for="location">Pickup Location (GPS or Google Maps Link)</label>
+    <label for="cookedTime" id="lblCookedTime">When was food cooked?</label>
+    <input type="text" id="cookedTime" placeholder="e.g., Prepared at 2 PM today" />
+
+    <label for="location" id="lblLocation">Pickup Location (GPS or Google Maps Link)</label>
     <input type="text" id="location" placeholder="Click button below or paste location" />
-    <button type="button" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
+    <button type="button" id="gpsBtn" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
 
     <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
     <a id="waLink" href="https://wa.me/?text=Hello%20Aahaar-Rescue%20Team!" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
@@ -66,8 +94,8 @@
   <!-- TAB 2: RESCUE TEAM PANEL -->
   <div id="team" class="tab-section hidden">
     <div class="card">
-      <h2>Rescue Team Dashboard</h2>
-      <p style="font-size:0.9rem;color:#555;">Confirm incoming requests, pick up food, and upload live camera photos.</p>
+      <h2 id="teamHeading">Rescue Team Dashboard</h2>
+      <p id="teamDesc" style="font-size:0.9rem;color:#555;">Confirm incoming requests, assign agents, upload proof photos, and specify destination NGOs.</p>
     </div>
     <div id="teamList">Loading live cloud requests...</div>
   </div>
@@ -75,14 +103,218 @@
   <!-- TAB 3: LIVE DONOR DISPLAY -->
   <div id="live" class="tab-section hidden">
     <div class="card">
-      <h2>Live Donor Status & Delivery Proof</h2>
-      <p style="font-size:0.9rem;color:#555;">Donors can see real-time confirmation and pickup photos uploaded by our team.</p>
+      <h2 id="liveHeading">Live Donor Status & NGO Delivery Proof</h2>
+      <p id="liveDesc" style="font-size:0.9rem;color:#555;">Donors can see real-time confirmation, pickup agent, target NGO, and photo proof.</p>
     </div>
     <div id="donorFeed">Loading live status...</div>
   </div>
 </div>
 
+<!-- Floating Chat Assistant -->
+<div id="chatWidget">
+  <div id="chatBox">
+    <div id="chatHeader">🤖 Aahaar AI Assistant</div>
+    <div id="chatMessages">
+      <div class="msg bot-msg" id="botInitialMsg">Hello! Ask me about food donation safety, pickup timelines, or how this portal works.</div>
+    </div>
+    <div id="chatInputArea">
+      <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)" />
+      <button type="button" id="chatSendBtn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <button type="button" id="chatToggleBtn" onclick="toggleChat()">💬 Ask Aahaar Bot</button>
+</div>
+
+<!-- Standard UI + Multi-Language + Chat Script -->
 <script>
+  const TRANSLATIONS = {
+    en: {
+      title: "🍲 Aahaar-Rescue (Live Cloud Portal)",
+      subtitle: "Request → Confirm → Pickup & Photo Proof → NGO Delivery Display",
+      langLabel: "Language / भाषा / భాష:",
+      tabDonor: "1. Donor Request",
+      tabTeam: "2. Rescue Team Panel",
+      tabLive: "3. Live Donor Display",
+      donorHeading: "Submit Surplus Food Request",
+      lblDonorName: "Donor / Venue Name",
+      lblPhone: "Contact Number",
+      lblFoodDetails: "Food Details & Servings",
+      lblCookedTime: "When was food cooked?",
+      lblLocation: "Pickup Location (GPS or Google Maps Link)",
+      gpsBtn: "📍 Auto-Detect My Current GPS Location",
+      submitBtn: "🚀 Send Live Pickup Request",
+      waBtn: "💬 Also Send Location via WhatsApp",
+      teamHeading: "Rescue Team Dashboard",
+      teamDesc: "Confirm incoming requests, assign agents, upload proof photos, and specify destination NGOs.",
+      liveHeading: "Live Donor Status & NGO Delivery Proof",
+      liveDesc: "Donors can see real-time confirmation, pickup agent, target NGO, and photo proof.",
+      chatHeader: "🤖 Aahaar AI Assistant",
+      chatToggle: "💬 Ask Aahaar Bot",
+      chatPlaceholder: "Type a message...",
+      chatSend: "Send",
+      botGreeting: "Hello! Ask me about food donation safety, pickup timelines, or how this portal works.",
+      botTime: "Freshly cooked event food should ideally be picked up within 3–4 hours of preparation to ensure quality and safety.",
+      botNgo: "Surplus food is delivered directly to nearby verified shelters, orphanages, and community kitchens listed in Tab 2.",
+      botGps: "Click 'Auto-Detect My Current GPS Location' in Tab 1, and allow location permission when your browser asks.",
+      botTeam: "Rescue team members use Tab 2 to confirm pending pickups, enter an agent name, and upload live delivery photos.",
+      botDefault: "Thank you for reaching out! You can submit a food request in Tab 1 or send your location via WhatsApp.",
+      lblFood: "Food",
+      lblPrepared: "Prepared Time",
+      lblLocationCard: "Location",
+      lblAgent: "Assigned Agent",
+      lblNgo: "Target NGO",
+      lblDeliveredTo: "Delivered To NGO",
+      lblDonatedFood: "Donated Food",
+      lblStatus: "Status",
+      btnConfirm: "✅ Confirm & Assign Pickup",
+      lblUploadPhoto: "📸 Upload Pickup / Delivery Photo:",
+      proofHeading: "✅ Live Pickup & Delivery Proof:",
+      waitingPhoto: "Waiting for rescue team pickup photo...",
+      openMaps: "📍 Open Google Maps",
+      notProvided: "Not provided",
+      unassigned: "Unassigned",
+      pendingNgo: "Pending allocation"
+    },
+    hi: {
+      title: "🍲 आहार-रेस्क्यू (लाइव फूड रेस्क्यू पोर्टल)",
+      subtitle: "अनुरोध → पुष्टि → पिकअप व फोटो → एनजीओ डिलीवरी",
+      langLabel: "भाषा / Language / భాష:",
+      tabDonor: "1. दाता अनुरोध",
+      tabTeam: "2. रेस्क्यू टीम पैनल",
+      tabLive: "3. लाइव स्थिति देखें",
+      donorHeading: "बचा हुआ भोजन दान अनुरोध भेजें",
+      lblDonorName: "दाता / कार्यक्रम स्थल का नाम",
+      lblPhone: "मोबाइल नंबर",
+      lblFoodDetails: "खाने का विवरण और मात्रा",
+      lblCookedTime: "खाना कब बनाया गया था?",
+      lblLocation: "पिकअप लोकेशन (GPS या Google Maps लिंक)",
+      gpsBtn: "📍 मेरी वर्तमान GPS लोकेशन लें",
+      submitBtn: "🚀 पिकअप अनुरोध भेजें",
+      waBtn: "💬 WhatsApp पर लोकेशन भेजें",
+      teamHeading: "रेस्क्यू टीम डैशबोर्ड",
+      teamDesc: "अनुरोध स्वीकार करें, एजेंट का नाम दर्ज करें, फोटो अपलोड करें और एनजीओ का नाम लिखें।",
+      liveHeading: "लाइव स्थिति और एनजीओ डिलीवरी प्रमाण",
+      liveDesc: "दाता यहाँ पुष्टि, एजेंट, एनजीओ और पिकअप फोटो लाइव देख सकते हैं।",
+      chatHeader: "🤖 आहार सहायता बॉट",
+      chatToggle: "💬 मदद लें (Bot)",
+      chatPlaceholder: "अपना सवाल लिखें...",
+      chatSend: "भेजें",
+      botGreeting: "नमस्ते! खाने की समय-सीमा, लोकेशन, एनजीओ या पोर्टल के बारे में पूछें।",
+      botTime: "बनाया गया खाना सुरक्षित रखने के लिए 3–4 घंटे के भीतर पिकअप हो जाना बेहतर रहता है।",
+      botNgo: "बचा हुआ खाना पास केverified शेल्टर, अनाथालय या कम्युनिटी किचन/एनजीओ तक पहुँचाया जाता है।",
+      botGps: "टैब 1 में 'मेरी वर्तमान GPS लोकेशन लें' दबाएं और ब्राउज़र में लोकेशन की अनुमति दें।",
+      botTeam: "रेस्क्यू टीम टैब 2 से पिकअप की पुष्टि करती है, एजेंट का नाम जोड़ती है और फोटो अपलोड करती है।",
+      botDefault: "धन्यवाद! आप टैब 1 से खाने का अनुरोध भेज सकते हैं या WhatsApp बटन से लोकेशन साझा कर सकते हैं।",
+      lblFood: "खाना",
+      lblPrepared: "बनाने का समय",
+      lblLocationCard: "लोकेशन",
+      lblAgent: "रेस्क्यू एजेंट",
+      lblNgo: "एनजीओ",
+      lblDeliveredTo: "यहाँ पहुँचाया गया (NGO)",
+      lblDonatedFood: "दान किया गया खाना",
+      lblStatus: "स्थिति",
+      btnConfirm: "✅ पिकअप की पुष्टि करें",
+      lblUploadPhoto: "📸 पिकअप / डिलीवरी फोटो अपलोड करें:",
+      proofHeading: "✅ लाइव पिकअप और डिलीवरी फोटो:",
+      waitingPhoto: "रेस्क्यू टीम की फोटो की प्रतीक्षा है...",
+      openMaps: "📍 Google Maps खोलें",
+      notProvided: "उपलब्ध नहीं",
+      unassigned: "तय नहीं",
+      pendingNgo: "तय होना बाकी"
+    },
+    te: {
+      title: "🍲 ఆహార్-రెస్క్యూ (లైవ్ ఫుడ్ రెస్క్యూ పోర్టల్)",
+      subtitle: "అభ్యర్థన → నిర్ధారణ → పికప్ & ఫోటో → NGO డెలివరీ",
+      langLabel: "భాష / Language / भाषा:",
+      tabDonor: "1. దాత అభ్యర్థన",
+      tabTeam: "2. రెస్క్యూ టీమ్ ప్యానెల్",
+      tabLive: "3. లైవ్ స్థితి",
+      donorHeading: "మిగిలిన ఆహార అభ్యర్థన పంపండి",
+      lblDonorName: "దాత / ఫంక్షన్ హాల్ పేరు",
+      lblPhone: "ఫోన్ నంబర్",
+      lblFoodDetails: "ఆహార వివరాలు & పరిమాణం",
+      lblCookedTime: "వంట ఎప్పుడు చేశారు?",
+      lblLocation: "పికప్ లొకేషన్ (GPS లేదా Google Maps లింక్)",
+      gpsBtn: "📍 నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి",
+      submitBtn: "🚀 పికప్ అభ్యర్థన పంపండి",
+      waBtn: "💬 WhatsApp లో లొకేషన్ పంపండి",
+      teamHeading: "రెస్క్యూ టీమ్ డాష్‌బోర్డ్",
+      teamDesc: "అభ్యర్థనలను నిర్ధారించండి, ఏజెంట్ పేరు నమోదు చేయండి, ఫోటోలు అప్‌లోడ్ చేయండి మరియు NGO పేరు రాయండి.",
+      liveHeading: "లైవ్ స్థితి & NGO డెలివరీ ఫోటో",
+      liveDesc: "దాతలు నిర్ధారణ, ఏజెంట్, NGO పేరు మరియు ఫోటోలను ప్రత్యక్షంగా చూడవచ్చు.",
+      chatHeader: "🤖 ఆహార్ సహాయ బాట్",
+      chatToggle: "💬 సహాయం అడగండి",
+      chatPlaceholder: "మీ సందేశం రాయండి...",
+      chatSend: "పంపు",
+      botGreeting: "నమస్కారం! ఆహార సమయం, లొకేషన్, NGO లేదా పోర్టల్ గురించి అడగండి.",
+      botTime: "వండిన ఆహారం సురక్షితంగా ఉండటానికి 3–4 గంటల్లోపు పికప్ చేయడం మంచిది.",
+      botNgo: "మిగిలిన ఆహారాన్ని దగ్గరలోని NGOలు, అనాథాశ్రమాలు లేదా కమ్యూనిటీ కిచెన్‌లకు అందజేస్తారు.",
+      botGps: "టాబ్ 1 లో 'నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి' నొక్కి, బ్రౌజర్‌లో లొకేషన్ అనుమతి ఇవ్వండి.",
+      botTeam: "రెస్క్యూ బృందం టాబ్ 2 ద్వారా పికప్ నిర్ధారిస్తుంది, ఏజెంట్ పేరు రాసి ఫోటో అప్‌లోడ్ చేస్తుంది.",
+      botDefault: "ధన్యవాదాలు! మీరు టాబ్ 1 లో ఆహార వివరాలు పంపవచ్చు లేదా WhatsApp ద్వారా లొకేషన్ షేర్ చేయవచ్చు.",
+      lblFood: "ఆహారం",
+      lblPrepared: "వండిన సమయం",
+      lblLocationCard: "లొకేషన్",
+      lblAgent: "రెస్క్యూ ఏజెంట్",
+      lblNgo: "NGO పేరు",
+      lblDeliveredTo: "అందజేసిన NGO",
+      lblDonatedFood: "దానం చేసిన ఆహారం",
+      lblStatus: "స్థితి",
+      btnConfirm: "✅ పికప్ నిర్ధారించండి",
+      lblUploadPhoto: "📸 పికప్ / డెలివరీ ఫోటో అప్‌లోడ్ చేయండి:",
+      proofHeading: "✅ లైవ్ పికప్ & డెలివరీ ఫోటో:",
+      waitingPhoto: "రెస్క్యూ టీమ్ ఫోటో కోసం వేచి ఉంది...",
+      openMaps: "📍 Google Maps తెరవండి",
+      notProvided: "ఇవ్వలేదు",
+      unassigned: "కేటాయించలేదు",
+      pendingNgo: "కేటాయించాల్సి ఉంది"
+    }
+  };
+
+  let currentLang = "en";
+
+  function setLanguage(lang) {
+    currentLang = TRANSLATIONS[lang] ? lang : "en";
+    const t = TRANSLATIONS[currentLang];
+    document.documentElement.lang = currentLang;
+
+    document.getElementById("mainTitle").textContent = t.title;
+    document.getElementById("mainSubtitle").textContent = t.subtitle;
+    document.getElementById("langLabel").textContent = t.langLabel;
+    document.getElementById("tabBtnDonor").textContent = t.tabDonor;
+    document.getElementById("tabBtnTeam").textContent = t.tabTeam;
+    document.getElementById("tabBtnLive").textContent = t.tabLive;
+
+    document.getElementById("donorHeading").textContent = t.donorHeading;
+    document.getElementById("lblDonorName").textContent = t.lblDonorName;
+    document.getElementById("lblPhone").textContent = t.lblPhone;
+    document.getElementById("lblFoodDetails").textContent = t.lblFoodDetails;
+    document.getElementById("lblCookedTime").textContent = t.lblCookedTime;
+    document.getElementById("lblLocation").textContent = t.lblLocation;
+    document.getElementById("gpsBtn").textContent = t.gpsBtn;
+    document.getElementById("submitBtn").textContent = t.submitBtn;
+    document.getElementById("waLink").textContent = t.waBtn;
+
+    document.getElementById("teamHeading").textContent = t.teamHeading;
+    document.getElementById("teamDesc").textContent = t.teamDesc;
+    document.getElementById("liveHeading").textContent = t.liveHeading;
+    document.getElementById("liveDesc").textContent = t.liveDesc;
+
+    document.getElementById("chatHeader").textContent = t.chatHeader;
+    document.getElementById("chatToggleBtn").textContent = t.chatToggle;
+    document.getElementById("chatInput").placeholder = t.chatPlaceholder;
+    document.getElementById("chatSendBtn").textContent = t.chatSend;
+
+    const initialBotMsg = document.getElementById("botInitialMsg");
+    if (initialBotMsg) {
+      initialBotMsg.textContent = t.botGreeting;
+    }
+
+    if (typeof window.rerenderSnapshots === "function") {
+      window.rerenderSnapshots();
+    }
+  }
+
   function showTab(tabId, btn) {
     document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
     document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
@@ -127,8 +359,59 @@
   document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
   document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
   document.getElementById('location').addEventListener('input', updateWhatsAppLink);
+
+  /* Chat Bot Logic */
+  function toggleChat() {
+    var box = document.getElementById('chatBox');
+    box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  function handleKeyPress(e) {
+    if (e.key === 'Enter') sendMessage();
+  }
+
+  function sendMessage() {
+    var input = document.getElementById('chatInput');
+    var text = input.value.trim();
+    if (!text) return;
+
+    var container = document.getElementById('chatMessages');
+    var userMsg = document.createElement('div');
+    userMsg.className = 'msg user-msg';
+    userMsg.textContent = text;
+    container.appendChild(userMsg);
+    input.value = '';
+    container.scrollTop = container.scrollHeight;
+
+    setTimeout(function() {
+      var botMsg = document.createElement('div');
+      botMsg.className = 'msg bot-msg';
+      botMsg.textContent = getBotResponse(text);
+      container.appendChild(botMsg);
+      container.scrollTop = container.scrollHeight;
+    }, 350);
+  }
+
+  function getBotResponse(q) {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    q = q.toLowerCase();
+    if (q.includes('time') || q.includes('expire') || q.includes('hours') || q.includes('safe') || q.includes('समय') || q.includes('समेय')) {
+      return t.botTime;
+    } else if (q.includes('ngo') || q.includes('where') || q.includes('destination') || q.includes('कहाँ') || q.includes('ఎక్కడ')) {
+      return t.botNgo;
+    } else if (q.includes('gps') || q.includes('location') || q.includes('लोकेशन') || q.includes('లొకేషన్')) {
+      return t.botGps;
+    } else if (q.includes('team') || q.includes('agent') || q.includes('volunteer') || q.includes('टीम') || q.includes('ఏజెంట్')) {
+      return t.botTeam;
+    } else {
+      return t.botDefault;
+    }
+  }
+
+  setLanguage("en");
 </script>
 
+<!-- Firebase Cloud Database Script -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import {
@@ -155,12 +438,14 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  let latestDocs = [];
 
   window.submitRequest = async function() {
     const btn = document.getElementById('submitBtn');
     const donorName = document.getElementById('donorName').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const foodDetails = document.getElementById('foodDetails').value.trim();
+    const cookedTime = document.getElementById('cookedTime').value.trim();
     const location = document.getElementById('location').value.trim();
 
     if (!donorName || !foodDetails) {
@@ -176,8 +461,11 @@
         donorName,
         phone,
         foodDetails,
+        cookedTime: cookedTime || "Not specified",
         location,
         status: "Pending",
+        agentName: "",
+        ngoName: "",
         photoUrl: "",
         createdAt: serverTimestamp()
       });
@@ -185,18 +473,24 @@
       document.getElementById('donorName').value = "";
       document.getElementById('phone').value = "";
       document.getElementById('foodDetails').value = "";
+      document.getElementById('cookedTime').value = "";
       updateWhatsAppLink();
     } catch (e) {
       alert("Cloud Error: " + e.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "🚀 Send Live Pickup Request";
+      setLanguage(currentLang);
     }
   };
 
   window.confirmPickup = async function(id) {
+    const agent = prompt("Enter Rescue Agent Name:");
+    if (!agent) return;
     try {
-      await updateDoc(doc(db, "food_requests", id), { status: "Confirmed" });
+      await updateDoc(doc(db, "food_requests", id), {
+        status: "Confirmed",
+        agentName: agent
+      });
     } catch (e) {
       alert("Failed to confirm pickup: " + e.message);
     }
@@ -205,6 +499,9 @@
   window.uploadProof = function(id, input) {
     const file = input.files && input.files[0];
     if (!file) return;
+
+    const ngo = prompt("Enter Destination NGO / Shelter Name:");
+    if (!ngo) return;
 
     const reader = new FileReader();
     reader.onload = function(event) {
@@ -222,6 +519,7 @@
         try {
           await updateDoc(doc(db, "food_requests", id), {
             status: "Delivered",
+            ngoName: ngo,
             photoUrl: compressedBase64
           });
           alert("📸 Pickup photo uploaded to Cloud and displayed live to Donor!");
@@ -234,40 +532,46 @@
     reader.readAsDataURL(file);
   };
 
-  const q = query(collection(db, "food_requests"), orderBy("createdAt", "desc"));
-  onSnapshot(q, function(snapshot) {
+  function renderRequests(docsList) {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
     const teamList = document.getElementById('teamList');
     const donorFeed = document.getElementById('donorFeed');
     teamList.innerHTML = "";
     donorFeed.innerHTML = "";
 
-    if (snapshot.empty) {
+    if (!docsList || docsList.length === 0) {
       teamList.innerHTML = "<div class='card'>No requests yet. Submit one in Tab 1!</div>";
       donorFeed.innerHTML = "<div class='card'>No active donations yet.</div>";
       return;
     }
 
-    snapshot.forEach(function(docSnap) {
-      const data = docSnap.data();
-      const id = docSnap.id;
+    docsList.forEach(function(item) {
+      const data = item.data;
+      const id = item.id;
       const safeName = escapeHtml(data.donorName);
-      const safePhone = escapeHtml(data.phone || "No phone");
+      const safePhone = escapeHtml(data.phone || t.notProvided);
       const safeFood = escapeHtml(data.foodDetails);
+      const safeTime = escapeHtml(data.cookedTime || t.notProvided);
+      const safeAgent = escapeHtml(data.agentName || t.unassigned);
+      const safeNGO = escapeHtml(data.ngoName || t.pendingNgo);
       const safeStatus = ["Pending", "Confirmed", "Delivered"].includes(data.status) ? data.status : "Pending";
       const safePhoto = data.photoUrl && data.photoUrl.startsWith("data:image/") ? data.photoUrl : "";
 
       const mapLink = data.location && /^https?:\/\//i.test(data.location)
-        ? `<a href="${escapeHtml(data.location)}" target="_blank" rel="noopener noreferrer">📍 Open Google Maps</a>`
-        : escapeHtml(data.location || "Not provided");
+        ? `<a href="${escapeHtml(data.location)}" target="_blank" rel="noopener noreferrer">${t.openMaps}</a>`
+        : escapeHtml(data.location || t.notProvided);
 
       teamList.innerHTML += `
         <div class="card">
           <span class="badge ${safeStatus}">${safeStatus}</span>
           <h3>${safeName} (${safePhone})</h3>
-          <p><strong>Food:</strong> ${safeFood}</p>
-          <p><strong>Location:</strong> ${mapLink}</p>
-          ${safeStatus === "Pending" ? `<button type="button" class="btn btn-confirm" onclick="confirmPickup('${id}')">✅ Confirm Pickup</button>` : ""}
-          <label for="file-${id}">📸 Upload Pickup / Delivery Photo:</label>
+          <p><strong>${t.lblFood}:</strong> ${safeFood}</p>
+          <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
+          <p><strong>${t.lblLocationCard}:</strong> ${mapLink}</p>
+          <p><strong>${t.lblAgent}:</strong> ${safeAgent}</p>
+          <p><strong>${t.lblNgo}:</strong> ${safeNGO}</p>
+          ${safeStatus === "Pending" ? `<button type="button" class="btn btn-confirm" onclick="confirmPickup('${id}')">${t.btnConfirm}</button>` : ""}
+          <label for="file-${id}" style="margin-top:10px;">${t.lblUploadPhoto}</label>
           <input type="file" id="file-${id}" accept="image/*" capture="environment" onchange="uploadProof('${id}', this)" />
           ${safePhoto ? `<img src="${safePhoto}" alt="Pickup proof" class="proof-img" />` : ""}
         </div>
@@ -275,15 +579,30 @@
 
       donorFeed.innerHTML += `
         <div class="card">
-          <p><strong>Status:</strong> <span class="badge ${safeStatus}">${safeStatus}</span></p>
+          <p><strong>${t.lblStatus}:</strong> <span class="badge ${safeStatus}">${safeStatus}</span></p>
           <h3>${safeName}</h3>
-          <p><strong>Donated Food:</strong> ${safeFood}</p>
+          <p><strong>${t.lblDonatedFood}:</strong> ${safeFood}</p>
+          <p><strong>${t.lblAgent}:</strong> ${safeAgent}</p>
+          <p><strong>${t.lblDeliveredTo}:</strong> ${safeNGO}</p>
           ${safePhoto
-            ? `<p><strong>✅ Live Pickup & Delivery Proof:</strong></p><img src="${safePhoto}" alt="Pickup proof" class="proof-img" />`
-            : `<p style="color:#666;">Waiting for rescue team pickup photo...</p>`}
+            ? `<p><strong>${t.proofHeading}</strong></p><img src="${safePhoto}" alt="Pickup proof" class="proof-img" />`
+            : `<p style="color:#666;">${t.waitingPhoto}</p>`}
         </div>
       `;
     });
+  }
+
+  window.rerenderSnapshots = function() {
+    renderRequests(latestDocs);
+  };
+
+  const q = query(collection(db, "food_requests"), orderBy("createdAt", "desc"));
+  onSnapshot(q, function(snapshot) {
+    latestDocs = [];
+    snapshot.forEach(function(docSnap) {
+      latestDocs.push({ id: docSnap.id, data: docSnap.data() });
+    });
+    renderRequests(latestDocs);
   }, function(err) {
     document.getElementById('teamList').innerHTML = `<div class="card">Error loading requests: ${escapeHtml(err.message)}</div>`;
     document.getElementById('donorFeed').innerHTML = `<div class="card">Error loading status: ${escapeHtml(err.message)}</div>`;
