@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aahaar-Rescue | Live Food Rescue Cloud Portal</title>
+  <title>Aahaar-Rescue | Quick Food Rescue Portal</title>
   <style>
     :root {
       --primary-dark: #14532d;
-      --primary: #15803d;
+      --primary: #00a859;
       --primary-light: #22c55e;
-      --accent: #f97316;
-      --accent-hover: #ea580c;
-      --bg-soft: #f0fdf4;
+      --accent: #ff5200;
+      --accent-hover: #e04600;
+      --dark-bar: #1c1c1c;
+      --bg-soft: #f4f7f5;
       --card-bg: #ffffff;
-      --text-main: #1f2937;
-      --text-muted: #4b5563;
-      --border-soft: #dcfce7;
+      --text-main: #1c1c1c;
+      --text-muted: #5c6270;
+      --border-soft: #e5e7eb;
     }
 
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%, #f0fdf4 100%);
+      background: linear-gradient(180deg, #eefaf3 0%, #f4f6f8 45%, #eefaf3 100%);
       margin: 0;
       padding: 0;
       color: var(--text-main);
@@ -28,30 +29,29 @@
     }
 
     header {
-      background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #16a34a 100%);
+      background: linear-gradient(135deg, #1c1c1c 0%, #14532d 65%, #00a859 100%);
       color: white;
-      padding: 22px 16px 26px;
+      padding: 22px 16px 28px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(20, 83, 45, 0.22);
-      border-bottom: 4px solid #fbbf24;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      border-bottom: 4px solid var(--accent);
     }
 
     .header-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fef08a;
+      background: rgba(255, 82, 0, 0.22);
+      border: 1px solid rgba(255, 180, 120, 0.45);
+      color: #ffedd5;
       font-size: 0.78rem;
-      font-weight: bold;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
-      letter-spacing: 0.3px;
     }
 
     header h1 {
       margin: 0;
       font-size: 1.65rem;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     header p {
@@ -87,7 +87,7 @@
       color: #14532d;
       background: #ffffff;
       border: none;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       margin: 0;
     }
@@ -110,18 +110,18 @@
       padding: 11px 8px;
       border: none;
       background: transparent;
-      color: #14532d;
-      font-weight: bold;
+      color: #1c1c1c;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border-radius: 10px;
       transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #15803d, #16a34a);
+      background: linear-gradient(135deg, #00a859, #15803d);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.3);
+      box-shadow: 0 3px 10px rgba(0, 168, 89, 0.3);
     }
 
     .container {
@@ -134,15 +134,65 @@
       background: var(--card-bg);
       padding: 22px;
       border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.07);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       margin-bottom: 18px;
       border: 1px solid var(--border-soft);
     }
 
-    .card h2 {
+    .card h2, .card h3 {
       margin-top: 0;
-      color: #14532d;
-      font-size: 1.25rem;
+      color: #1c1c1c;
+    }
+
+    .eta-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .eta-pill {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .time-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #1f2937;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .time-chip.active {
+      background: #e6f8f0;
+      border-color: var(--primary);
+      color: #065f46;
     }
 
     label {
@@ -167,9 +217,9 @@
 
     input:focus, textarea:focus, select:focus {
       outline: none;
-      border-color: #16a34a;
+      border-color: var(--primary);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+      box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.15);
     }
 
     .btn {
@@ -180,7 +230,7 @@
       border: none;
       border-radius: 10px;
       font-size: 0.98rem;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
@@ -193,23 +243,23 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #15803d, #16a34a);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       color: white;
-      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      box-shadow: 0 4px 12px rgba(255, 82, 0, 0.25);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #166534, #15803d);
+      background: var(--accent-hover);
     }
 
     .btn-whatsapp {
-      background: #22c55e;
+      background: #00a859;
       color: white;
       margin-top: 8px;
     }
 
     .btn-whatsapp:hover {
-      background: #16a34a;
+      background: #15803d;
     }
 
     .btn-location {
@@ -225,11 +275,50 @@
     }
 
     .btn-confirm {
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      background: linear-gradient(135deg, #00a859, #15803d);
       color: white;
       padding: 10px 12px;
       font-size: 0.92rem;
       margin-top: 10px;
+    }
+
+    .thanks-box {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      color: #064e3b;
+    }
+
+    .thanks-box h3 {
+      margin: 0 0 6px;
+      color: #047857;
+      font-size: 1.05rem;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+
+    .step-pill {
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-pill.done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
     }
 
     .badge {
@@ -237,10 +326,10 @@
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: bold;
+      font-weight: 700;
     }
 
-    .Pending { background: #fef3c7; color: #92400e; }
+    .Pending { background: #fff7ed; color: #c2410c; }
     .Confirmed { background: #dbeafe; color: #1e40af; }
     .Delivered { background: #dcfce7; color: #166534; }
 
@@ -250,7 +339,7 @@
       object-fit: cover;
       border-radius: 12px;
       margin-top: 10px;
-      border: 2px solid #16a34a;
+      border: 2px solid #00a859;
     }
 
     .hidden { display: none; }
@@ -258,12 +347,12 @@
     /* Floating Chat Bot Widget */
     #chatWidget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
     #chatToggleBtn {
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      background: linear-gradient(135deg, #ff5200, #ea580c);
       color: white;
       border: none;
       padding: 12px 18px;
       border-radius: 999px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
     }
@@ -282,10 +371,10 @@
       border: 1px solid #dcfce7;
     }
     #chatHeader {
-      background: linear-gradient(135deg, #14532d, #16a34a);
+      background: linear-gradient(135deg, #1c1c1c, #14532d);
       color: white;
       padding: 12px;
-      font-weight: bold;
+      font-weight: 700;
       text-align: center;
     }
     #chatMessages {
@@ -303,15 +392,15 @@
     .user-msg { background: #15803d; color: white; align-self: flex-end; }
     #chatInputArea { display: flex; border-top: 1px solid #e5e7eb; background: #fff; }
     #chatInput { border: none; padding: 10px; flex: 1; outline: none; border-radius: 0; margin: 0; background: #fff; }
-    #chatSendBtn { background: #15803d; color: white; border: none; padding: 0 16px; cursor: pointer; font-weight: bold; }
+    #chatSendBtn { background: #00a859; color: white; border: none; padding: 0 16px; cursor: pointer; font-weight: 700; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-badge" id="headerBadge">💚 Zero Food Waste • Caring for Every Plate</div>
+  <div class="header-badge" id="headerBadge">⚡ 5–10 Min Fast Rescue • Zero Food Waste</div>
   <h1 id="mainTitle">🍲 Aahaar-Rescue (Live Cloud Portal)</h1>
-  <p id="mainSubtitle">Request → Confirm → Pickup & Photo Proof → NGO Delivery Display</p>
+  <p id="mainSubtitle">Donate → Rescue Agent Arrives → Photo Proof & NGO Delivery</p>
   <div class="lang-bar">
     <label for="langSelect" id="langLabel">Language / भाषा / భాష / اردو:</label>
     <select id="langSelect" onchange="setLanguage(this.value)">
@@ -324,41 +413,54 @@
 </header>
 
 <div class="tabs">
-  <button type="button" id="tabBtnDonor" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Request</button>
-  <button type="button" id="tabBtnTeam" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team Panel</button>
-  <button type="button" id="tabBtnLive" class="tab-btn" onclick="showTab('live', this)">3. Live Donor Display</button>
+  <button type="button" id="tabBtnDonor" class="tab-btn active" onclick="showTab('donor', this)">1. Donate Food</button>
+  <button type="button" id="tabBtnTeam" class="tab-btn" onclick="showTab('team', this)">2. Rescue Team</button>
+  <button type="button" id="tabBtnLive" class="tab-btn" onclick="showTab('live', this)">3. Live Status</button>
 </div>
 
 <div class="container">
   <!-- TAB 1: DONOR REQUEST -->
   <div id="donor" class="tab-section card">
-    <h2 id="donorHeading">Submit Surplus Food Request</h2>
+    <h2 id="donorHeading">Share Surplus Food in Seconds</h2>
+
+    <div class="eta-banner">
+      <span id="etaText">Nearby rescue agents respond fast so fresh meals reach hungry people safely.</span>
+      <span class="eta-pill" id="etaBadge">⚡ 5–10 mins</span>
+    </div>
 
     <label for="donorName" id="lblDonorName">Donor / Venue Name</label>
     <input type="text" id="donorName" placeholder="e.g., Royal Palace Hall" />
 
-    <label for="phone" id="lblPhone">Contact Number</label>
-    <input type="tel" id="phone" placeholder="e.g., 9XXXXXXXXX" />
+    <label for="phone" id="lblPhone">Contact Number (kept private on public cards)</label>
+    <input type="tel" id="phone" placeholder="e.g., 9347886887" />
 
     <label for="foodDetails" id="lblFoodDetails">Food Details & Servings</label>
     <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani 20 kgs, Kheer 5 kgs"></textarea>
 
     <label for="cookedTime" id="lblCookedTime">When was food cooked?</label>
-    <input type="text" id="cookedTime" placeholder="e.g., Prepared at 2 PM today" />
+    <div class="chip-row" id="timeChips">
+      <button type="button" class="time-chip" data-val="Morning" onclick="pickTimeWindow('Morning', this)">🌅 Morning</button>
+      <button type="button" class="time-chip active" data-val="Afternoon" onclick="pickTimeWindow('Afternoon', this)">☀️ Afternoon</button>
+      <button type="button" class="time-chip" data-val="Evening" onclick="pickTimeWindow('Evening', this)">🌇 Evening</button>
+      <button type="button" class="time-chip" data-val="Late Night" onclick="pickTimeWindow('Late Night', this)">🌙 Late Night</button>
+    </div>
+    <input type="text" id="cookedTime" value="Afternoon" placeholder="Morning, Afternoon, Evening, or Late Night" />
 
     <label for="location" id="lblLocation">Pickup Location (GPS or Google Maps Link)</label>
     <input type="text" id="location" placeholder="Click button below or paste location" />
     <button type="button" id="gpsBtn" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
 
-    <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Live Pickup Request</button>
+    <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Rescue Request</button>
     <a id="waLink" href="https://wa.me/?text=Hello%20Aahaar-Rescue%20Team!" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
+
+    <div id="donorThankYou" class="thanks-box hidden"></div>
   </div>
 
   <!-- TAB 2: RESCUE TEAM PANEL -->
   <div id="team" class="tab-section hidden">
     <div class="card">
-      <h2 id="teamHeading">Rescue Team Dashboard</h2>
-      <p id="teamDesc" style="font-size:0.9rem;color:#4b5563;">Confirm incoming requests, assign agents, set destination NGO name & geolocation, and upload proof photos.</p>
+      <h2 id="teamHeading">Rescue Team Console</h2>
+      <p id="teamDesc" style="font-size:0.9rem;color:#4b5563;">Confirm when your agent is on the way, record NGO delivery, and upload the food pickup photo.</p>
     </div>
     <div id="teamList">Loading live cloud requests...</div>
   </div>
@@ -366,8 +468,8 @@
   <!-- TAB 3: LIVE DONOR DISPLAY -->
   <div id="live" class="tab-section hidden">
     <div class="card">
-      <h2 id="liveHeading">Live Donor Status & NGO Delivery Proof</h2>
-      <p id="liveDesc" style="font-size:0.9rem;color:#4b5563;">Donors can see real-time confirmation, pickup agent, target NGO & location, and photo proof.</p>
+      <h2 id="liveHeading">Live Rescue Tracker & Delivery Proof</h2>
+      <p id="liveDesc" style="font-size:0.9rem;color:#4b5563;">Track your rescue agent, arrival status, NGO delivery, and food photo proof live.</p>
     </div>
     <div id="donorFeed">Loading live status...</div>
   </div>
@@ -392,26 +494,29 @@
   const TRANSLATIONS = {
     en: {
       dir: "ltr",
-      headerBadge: "💚 Zero Food Waste • Caring for Every Plate",
+      headerBadge: "⚡ 5–10 Min Fast Rescue • Zero Food Waste",
       title: "🍲 Aahaar-Rescue (Live Cloud Portal)",
-      subtitle: "Request → Confirm → Pickup & Photo Proof → NGO Delivery Display",
+      subtitle: "Donate → Rescue Agent Arrives → Photo Proof & NGO Delivery",
       langLabel: "Language / भाषा / భాష / اردو:",
-      tabDonor: "1. Donor Request",
-      tabTeam: "2. Rescue Team Panel",
-      tabLive: "3. Live Donor Display",
-      donorHeading: "Submit Surplus Food Request",
+      tabDonor: "1. Donate Food",
+      tabTeam: "2. Rescue Team",
+      tabLive: "3. Live Status",
+      donorHeading: "Share Surplus Food in Seconds",
+      etaText: "Nearby rescue agents respond fast so fresh meals reach hungry people safely.",
+      etaBadge: "⚡ 5–10 mins",
       lblDonorName: "Donor / Venue Name",
-      lblPhone: "Contact Number",
+      lblPhone: "Contact Number (kept private on public cards)",
       lblFoodDetails: "Food Details & Servings",
       lblCookedTime: "When was food cooked?",
       lblLocation: "Pickup Location (GPS or Google Maps Link)",
       gpsBtn: "📍 Auto-Detect My Current GPS Location",
-      submitBtn: "🚀 Send Live Pickup Request",
+      submitBtn: "🚀 Send Rescue Request",
+      sendingBtn: "✨ Sending your kindness to nearby rescue heroes...",
       waBtn: "💬 Also Send Location via WhatsApp",
-      teamHeading: "Rescue Team Dashboard",
-      teamDesc: "Confirm incoming requests, assign agents, enter NGO name & geolocation, and upload proof photos.",
-      liveHeading: "Live Donor Status & NGO Delivery Proof",
-      liveDesc: "Donors can see real-time confirmation, pickup agent, target NGO & location, and photo proof.",
+      teamHeading: "Rescue Team Console",
+      teamDesc: "Confirm when your agent is on the way, record NGO delivery, and upload the food pickup photo.",
+      liveHeading: "Live Rescue Tracker & Delivery Proof",
+      liveDesc: "Track your rescue agent, arrival status, NGO delivery, and food photo proof live.",
       chatHeader: "🤖 Aahaar AI Assistant",
       chatToggle: "💬 Ask Aahaar Bot",
       chatPlaceholder: "Type a message...",
@@ -420,62 +525,71 @@
       botTime: "Freshly cooked event food should ideally be picked up within 3–4 hours of preparation to ensure quality and safety.",
       botNgo: "Surplus food is delivered directly to nearby verified shelters, orphanages, and NGOs with location tracking.",
       botGps: "Click 'Auto-Detect My Current GPS Location' in Tab 1, and allow location permission when your browser asks.",
-      botTeam: "Rescue team members use Tab 2 to confirm pickups, add agent & NGO details with NGO geolocation, and upload photos.",
+      botTeam: "Rescue team members use Tab 2 to confirm agent arrival, add NGO details, and upload the food pickup photo.",
       botDefault: "Thank you for your kindness! Submit a food request in Tab 1 or share your location via WhatsApp.",
       lblFood: "Food",
-      lblPrepared: "Prepared Time",
+      lblPrepared: "Cooked Time",
       lblLocationCard: "Pickup Location",
-      lblAgent: "Assigned Agent",
+      lblAgent: "Rescue Agent",
       lblNgo: "Target NGO",
       lblNgoLocation: "NGO Geolocation",
       lblDeliveredTo: "Delivered To NGO",
       lblDonatedFood: "Donated Food",
       lblStatus: "Status",
-      btnConfirm: "✅ Confirm & Assign Pickup",
+      btnConfirm: "✅ Rescue Agent On The Way",
       btnNgoGps: "📍 Detect NGO GPS",
-      lblUploadPhoto: "📸 Upload Pickup / Delivery Photo:",
-      proofHeading: "✅ Live Pickup & Delivery Proof:",
-      waitingPhoto: "Waiting for rescue team pickup photo...",
+      lblUploadPhoto: "📸 Pickup Done — Upload Food Photo:",
+      proofHeading: "✅ Food Picked Up & Delivery Photo:",
+      waitingPhoto: "Rescue team will add the food picture once picked up...",
       openMaps: "📍 Open Google Maps",
       notProvided: "Not provided",
-      unassigned: "Unassigned",
-      pendingNgo: "Pending allocation",
+      unassigned: "Assigning rescue agent...",
+      pendingNgo: "Assigned on pickup",
       promptAgent: "Enter Rescue Agent Name:",
       promptNgo: "Enter Destination NGO / Shelter Name:",
-      promptNgoLoc: "Enter Destination NGO Geolocation (Google Maps link or address):"
+      promptNgoLoc: "Enter Destination NGO Geolocation (Google Maps link or address):",
+      thanksTitle: "🙏 Thank you so much for your donation!",
+      thanksBody: "Your food rescue request is live. Our rescue agent will arrive and pick up the food shortly (estimated response 5–10 mins), then share the food picture & NGO delivery update.",
+      step1: "1. Donation Sent",
+      step2: "2. Agent Pickup",
+      step3: "3. Food Photo & NGO",
+      viewLiveBtn: "👀 Track Live Status"
     },
     hi: {
       dir: "ltr",
-      headerBadge: "💚 अन्न बर्बाद न हो • हर थाली तक सेवा",
+      headerBadge: "⚡ 5–10 मिनट में त्वरित मदद • अन्न बर्बाद न हो",
       title: "🍲 आहार-रेस्क्यू (लाइव फूड रेस्क्यू पोर्टल)",
-      subtitle: "अनुरोध → पुष्टि → पिकअप व फोटो → एनजीओ डिलीवरी",
+      subtitle: "दान करें → रेस्क्यू एजेंट पहुँचे → फोटो और एनजीओ डिलीवरी",
       langLabel: "भाषा / Language / భాష / اردو:",
-      tabDonor: "1. दाता अनुरोध",
-      tabTeam: "2. रेस्क्यू टीम पैनल",
-      tabLive: "3. लाइव स्थिति देखें",
-      donorHeading: "बचा हुआ भोजन दान अनुरोध भेजें",
+      tabDonor: "1. भोजन दान करें",
+      tabTeam: "2. रेस्क्यू टीम",
+      tabLive: "3. लाइव स्थिति",
+      donorHeading: "बचा हुआ भोजन तुरंत साझा करें",
+      etaText: "नज़दीकी रेस्क्यू एजेंट जल्द पहुँचकर सुरक्षित भोजन ज़रूरतमंदों तक पहुँचाते हैं।",
+      etaBadge: "⚡ 5–10 मिनट",
       lblDonorName: "दाता / कार्यक्रम स्थल का नाम",
-      lblPhone: "मोबाइल नंबर",
+      lblPhone: "मोबाइल नंबर (सार्वजनिक कार्ड पर सुरक्षित)",
       lblFoodDetails: "खाने का विवरण और मात्रा",
       lblCookedTime: "खाना कब बनाया गया था?",
       lblLocation: "पिकअप लोकेशन (GPS या Google Maps लिंक)",
       gpsBtn: "📍 मेरी वर्तमान GPS लोकेशन लें",
-      submitBtn: "🚀 पिकअप अनुरोध भेजें",
+      submitBtn: "🚀 रेस्क्यू अनुरोध भेजें",
+      sendingBtn: "✨ आपकी सेवा का संदेश रेस्क्यू टीम को भेजा जा रहा है...",
       waBtn: "💬 WhatsApp पर लोकेशन भेजें",
-      teamHeading: "रेस्क्यू टीम डैशबोर्ड",
-      teamDesc: "अनुरोध स्वीकार करें, एजेंट और एनजीओ की लोकेशन दर्ज करें, और फोटो अपलोड करें।",
-      liveHeading: "लाइव स्थिति और एनजीओ डिलीवरी प्रमाण",
-      liveDesc: "दाता यहाँ पुष्टि, एजेंट, एनजीओ लोकेशन और पिकअप फोटो लाइव देख सकते हैं।",
+      teamHeading: "रेस्क्यू टीम कंसोल",
+      teamDesc: "एजेंट के निकलने की पुष्टि करें, एनजीओ जोड़ें और खाने की फोटो अपलोड करें।",
+      liveHeading: "लाइव ट्रैकर और डिलीवरी फोटो",
+      liveDesc: "रेस्क्यू एजेंट, पिकअप स्थिति, एनजीओ और खाने की फोटो लाइव देखें।",
       chatHeader: "🤖 आहार सहायता बॉट",
       chatToggle: "💬 मदद लें (Bot)",
       chatPlaceholder: "अपना सवाल लिखें...",
       chatSend: "भेजें",
       botGreeting: "नमस्ते! खाने की समय-सीमा, लोकेशन, एनजीओ या पोर्टल के बारे में पूछें।",
       botTime: "बनाया गया खाना सुरक्षित रखने के लिए 3–4 घंटे के भीतर पिकअप हो जाना बेहतर रहता है।",
-      botNgo: "बचा हुआ खाना पास केverified शेल्टर, अनाथालय और एनजीओ तक लोकेशन सहित पहुँचाया जाता है।",
+      botNgo: "बचा हुआ खाना पास के एनजीओ, शेल्टर और अनाथालयों तक लोकेशन सहित पहुँचाया जाता है।",
       botGps: "टैब 1 में 'मेरी वर्तमान GPS लोकेशन लें' दबाएं और ब्राउज़र में लोकेशन की अनुमति दें।",
-      botTeam: "रेस्क्यू टीम टैब 2 से पिकअप की पुष्टि करती है, एजेंट व एनजीओ लोकेशन जोड़ती है और फोटो अपलोड करती है।",
-      botDefault: "आपके सहयोग के लिए धन्यवाद! टैब 1 से खाने का अनुरोध भेजें या WhatsApp से लोकेशन साझा करें।",
+      botTeam: "रेस्क्यू टीम टैब 2 से एजेंट की पुष्टि करती है, एनजीओ जोड़ती है और खाने की फोटो अपलोड करती है।",
+      botDefault: "आपके सहयोग के लिए धन्यवाद! टैब 1 से अनुरोध भेजें या WhatsApp से लोकेशन साझा करें।",
       lblFood: "खाना",
       lblPrepared: "बनाने का समय",
       lblLocationCard: "पिकअप लोकेशन",
@@ -485,51 +599,60 @@
       lblDeliveredTo: "यहाँ पहुँचाया गया (NGO)",
       lblDonatedFood: "दान किया गया खाना",
       lblStatus: "स्थिति",
-      btnConfirm: "✅ पिकअप की पुष्टि करें",
+      btnConfirm: "✅ रेस्क्यू एजेंट निकल चुके हैं",
       btnNgoGps: "📍 एनजीओ GPS लें",
-      lblUploadPhoto: "📸 पिकअप / डिलीवरी फोटो अपलोड करें:",
-      proofHeading: "✅ लाइव पिकअप और डिलीवरी फोटो:",
-      waitingPhoto: "रेस्क्यू टीम की फोटो की प्रतीक्षा है...",
+      lblUploadPhoto: "📸 पिकअप हो गया — खाने की फोटो अपलोड करें:",
+      proofHeading: "✅ पिकअप और खाने की फोटो:",
+      waitingPhoto: "पिकअप के बाद रेस्क्यू टीम यहाँ खाने की फोटो डालेगी...",
       openMaps: "📍 Google Maps खोलें",
       notProvided: "उपलब्ध नहीं",
-      unassigned: "तय नहीं",
-      pendingNgo: "तय होना बाकी",
+      unassigned: "एजेंट जुड़ रहे हैं...",
+      pendingNgo: "पिकअप के समय तय होगा",
       promptAgent: "रेस्क्यू एजेंट का नाम दर्ज करें:",
       promptNgo: "एनजीओ / शेल्टर का नाम दर्ज करें:",
-      promptNgoLoc: "एनजीओ की लोकेशन / Google Maps लिंक दर्ज करें:"
+      promptNgoLoc: "एनजीओ की लोकेशन / Google Maps लिंक दर्ज करें:",
+      thanksTitle: "🙏 आपके भोजन दान के लिए हृदय से धन्यवाद!",
+      thanksBody: "आपका अनुरोध दर्ज हो गया है। हमारा रेस्क्यू एजेंट जल्द (लगभग 5–10 मिनट में) पहुँचकर खाना ले जाएगा और फोटो व एनजीओ अपडेट साझा करेगा।",
+      step1: "1. अनुरोध भेजा गया",
+      step2: "2. एजेंट पिकअप",
+      step3: "3. फोटो और एनजीओ",
+      viewLiveBtn: "👀 लाइव स्थिति देखें"
     },
     te: {
       dir: "ltr",
-      headerBadge: "💚 ఆహారం వృథా కాకూడదు • ప్రతి ఆకలికీ తోడు",
+      headerBadge: "⚡ 5–10 నిమిషాల్లో వేగవంతమైన సహాయం • ఆహారం వృథా కాకూడదు",
       title: "🍲 ఆహార్-రెస్క్యూ (లైవ్ ఫుడ్ రెస్క్యూ పోర్టల్)",
-      subtitle: "అభ్యర్థన → నిర్ధారణ → పికప్ & ఫోటో → NGO డెలివరీ",
+      subtitle: "దానం చేయండి → రెస్క్యూ ఏజెంట్ రాక → ఫోటో & NGO డెలివరీ",
       langLabel: "భాష / Language / भाषा / اردو:",
-      tabDonor: "1. దాత అభ్యర్థన",
-      tabTeam: "2. రెస్క్యూ టీమ్ ప్యానెల్",
+      tabDonor: "1. ఆహార దానం",
+      tabTeam: "2. రెస్క్యూ టీమ్",
       tabLive: "3. లైవ్ స్థితి",
-      donorHeading: "మిగిలిన ఆహార అభ్యర్థన పంపండి",
+      donorHeading: "మిగిలిన ఆహారాన్ని వెంటనే పంచండి",
+      etaText: "సమీప రెస్క్యూ ఏజెంట్లు వేగంగా స్పందించి ఆహారాన్ని అవసరమైన వారికి చేరుస్తారు.",
+      etaBadge: "⚡ 5–10 నిమిషాలు",
       lblDonorName: "దాత / ఫంక్షన్ హాల్ పేరు",
-      lblPhone: "ఫోన్ నంబర్",
+      lblPhone: "ఫోన్ నంబర్ (కార్డులలో దాచబడుతుంది)",
       lblFoodDetails: "ఆహార వివరాలు & పరిమాణం",
       lblCookedTime: "వంట ఎప్పుడు చేశారు?",
       lblLocation: "పికప్ లొకేషన్ (GPS లేదా Google Maps లింక్)",
       gpsBtn: "📍 నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి",
-      submitBtn: "🚀 పికప్ అభ్యర్థన పంపండి",
+      submitBtn: "🚀 రెస్క్యూ అభ్యర్థన పంపండి",
+      sendingBtn: "✨ మీ దాన వివరాలను రెస్క్యూ టీమ్‌కు పంపుతున్నాము...",
       waBtn: "💬 WhatsApp లో లొకేషన్ పంపండి",
-      teamHeading: "రెస్క్యూ టీమ్ డాష్‌బోర్డ్",
-      teamDesc: "అభ్యర్థనలను నిర్ధారించండి, ఏజెంట్ & NGO లొకేషన్ నమోదు చేయండి, ఫోటోలు అప్‌లోడ్ చేయండి.",
-      liveHeading: "లైవ్ స్థితి & NGO డెలివరీ ఫోటో",
-      liveDesc: "దాతలు నిర్ధారణ, ఏజెంట్, NGO లొకేషన్ మరియు ఫోటోలను ప్రత్యక్షంగా చూడవచ్చు.",
+      teamHeading: "రెస్క్యూ టీమ్ కన్సోల్",
+      teamDesc: "ఏజెంట్ బయలుదేరినట్లు నిర్ధారించండి, NGO వివరాలు & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
+      liveHeading: "లైవ్ ట్రాకర్ & డెలివరీ ఫోటో",
+      liveDesc: "ఏజెంట్, పికప్ స్థితి, NGO మరియు ఆహార ఫోటోను ప్రత్యక్షంగా చూడండి.",
       chatHeader: "🤖 ఆహార్ సహాయ బాట్",
       chatToggle: "💬 సహాయం అడగండి",
       chatPlaceholder: "మీ సందేశం రాయండి...",
       chatSend: "పంపు",
       botGreeting: "నమస్కారం! ఆహార సమయం, లొకేషన్, NGO లేదా పోర్టల్ గురించి అడగండి.",
       botTime: "వండిన ఆహారం సురక్షితంగా ఉండటానికి 3–4 గంటల్లోపు పికప్ చేయడం మంచిది.",
-      botNgo: "మిగిలిన ఆహారాన్ని దగ్గరలోని NGOలు, అనాథాశ్రమాలకు లొకేషన్‌తో పాటు అందజేస్తారు.",
+      botNgo: "మిగిలిన ఆహారాన్ని దగ్గరలోని NGOలు, ఆశ్రమాలకు లొకేషన్‌తో పాటు అందజేస్తారు.",
       botGps: "టాబ్ 1 లో 'నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి' నొక్కి, బ్రౌజర్‌లో లొకేషన్ అనుమతి ఇవ్వండి.",
-      botTeam: "రెస్క్యూ బృందం టాబ్ 2 ద్వారా పికప్ నిర్ధారిస్తుంది, ఏజెంట్ & NGO లొకేషన్ రాసి ఫోటో అప్‌లోడ్ చేస్తుంది.",
-      botDefault: "మీ సహకారానికి ధన్యవాదాలు! టాబ్ 1 లో ఆహార వివరాలు పంపండి లేదా WhatsApp ద్వారా లొకేషన్ షేర్ చేయండి.",
+      botTeam: "రెస్క్యూ బృందం టాబ్ 2 ద్వారా ఏజెంట్ నిర్ధారిస్తుంది, NGO జోడించి ఆహార ఫోటో అప్‌లోడ్ చేస్తుంది.",
+      botDefault: "మీ సహకారానికి ధన్యవాదాలు! టాబ్ 1 లో వివరాలు పంపండి లేదా WhatsApp ద్వారా లొకేషన్ షేర్ చేయండి.",
       lblFood: "ఆహారం",
       lblPrepared: "వండిన సమయం",
       lblLocationCard: "పికప్ లొకేషన్",
@@ -539,41 +662,50 @@
       lblDeliveredTo: "అందజేసిన NGO",
       lblDonatedFood: "దానం చేసిన ఆహారం",
       lblStatus: "స్థితి",
-      btnConfirm: "✅ పికప్ నిర్ధారించండి",
+      btnConfirm: "✅ రెస్క్యూ ఏజెంట్ బయలుదేరారు",
       btnNgoGps: "📍 NGO GPS తీసుకోండి",
-      lblUploadPhoto: "📸 పికప్ / డెలివరీ ఫోటో అప్‌లోడ్ చేయండి:",
-      proofHeading: "✅ లైవ్ పికప్ & డెలివరీ ఫోటో:",
-      waitingPhoto: "రెస్క్యూ టీమ్ ఫోటో కోసం వేచి ఉంది...",
+      lblUploadPhoto: "📸 పికప్ పూర్తయింది — ఆహార ఫోటో అప్‌లోడ్ చేయండి:",
+      proofHeading: "✅ పికప్ & ఆహార ఫోటో:",
+      waitingPhoto: "పికప్ తర్వాత రెస్క్యూ టీమ్ ఆహార ఫోటో చేరుస్తుంది...",
       openMaps: "📍 Google Maps తెరవండి",
       notProvided: "ఇవ్వలేదు",
-      unassigned: "కేటాయించలేదు",
-      pendingNgo: "కేటాయించాల్సి ఉంది",
+      unassigned: "ఏజెంట్ కేటాయిస్తున్నారు...",
+      pendingNgo: "పికప్ సమయంలో నిర్ణయిస్తారు",
       promptAgent: "రెస్క్యూ ఏజెంట్ పేరు రాయండి:",
       promptNgo: "NGO / షెల్టర్ పేరు రాయండి:",
-      promptNgoLoc: "NGO లొకేషన్ / Google Maps లింక్ రాయండి:"
+      promptNgoLoc: "NGO లొకేషన్ / Google Maps లింక్ రాయండి:",
+      thanksTitle: "🙏 మీ ఆహార దానానికి చాలా ధన్యవాదాలు!",
+      thanksBody: "మీ అభ్యర్థన నమోదైంది. మా రెస్క్యూ ఏజెంట్ త్వరలో (సుమారు 5–10 నిమిషాల్లో) వచ్చి ఆహారం తీసుకుంటారు మరియు ఫోటో & NGO అప్‌డేట్ ఇస్తారు.",
+      step1: "1. అభ్యర్థన పంపబడింది",
+      step2: "2. ఏజెంట్ పికప్",
+      step3: "3. ఫోటో & NGO",
+      viewLiveBtn: "👀 లైవ్ స్థితి చూడండి"
     },
     ur: {
       dir: "rtl",
-      headerBadge: "💚 کھانا ضائع نہ ہو • ہر ضرورت مند تک مدد",
+      headerBadge: "⚡ 5–10 منٹ میں تیز امداد • کھانا ضائع نہ ہو",
       title: "🍲 آہار ریسکیو (لائیو فوڈ ریسکیو پورٹل)",
-      subtitle: "درخواست → تصدیق → پک اپ و تصویر → این جی او ڈیلیوری",
+      subtitle: "عطیہ دیں → ریسکیو ایجنٹ آمد → تصویر اور این جی او ڈیلیوری",
       langLabel: "اردو / Language / भाषा / భాష:",
-      tabDonor: "1. عطیہ دہندہ درخواست",
-      tabTeam: "2. ریسکیو ٹیم پینل",
+      tabDonor: "1. کھانا عطیہ کریں",
+      tabTeam: "2. ریسکیو ٹیم",
       tabLive: "3. لائیو صورتحال",
-      donorHeading: "بچا ہوا کھانا عطیہ کرنے کی درخواست بھیجیں",
+      donorHeading: "بچا ہوا کھانا فوراً شیئر کریں",
+      etaText: "قریبی ریسکیو ایجنٹ جلد پہنچ کر کھانا ضرورتمندوں تک پہنچاتے ہیں۔",
+      etaBadge: "⚡ 5–10 منٹ",
       lblDonorName: "عطیہ دہندہ / ہال کا نام",
-      lblPhone: "فون نمبر",
+      lblPhone: "فون نمبر (عوامی کارڈ پر محفوظ)",
       lblFoodDetails: "کھانے کی تفصیل اور مقدار",
       lblCookedTime: "کھانا کب تیار کیا گیا تھا؟",
       lblLocation: "پک اپ لوکیشن (GPS یا Google Maps لنک)",
       gpsBtn: "📍 میری موجودہ GPS لوکیشن حاصل کریں",
-      submitBtn: "🚀 پک اپ درخواست بھیجیں",
+      submitBtn: "🚀 ریسکیو درخواست بھیجیں",
+      sendingBtn: "✨ آپ کا عطیہ پیغام ریسکیو ٹیم کو بھیجا جا رہا ہے...",
       waBtn: "💬 WhatsApp پر لوکیشن بھیجیں",
-      teamHeading: "ریسکیو ٹیم ڈیش بورڈ",
-      teamDesc: "درخواستوں کی تصدیق کریں، ایجنٹ اور این جی او کی لوکیشن درج کریں، اور تصویر اپلوڈ کریں۔",
-      liveHeading: "لائیو صورتحال اور این جی او ڈیلیوری ثبوت",
-      liveDesc: "عطیہ دہندہ تصدیق، ایجنٹ، این جی او لوکیشن اور تصویر براہِ راست دیکھ سکتے ہیں۔",
+      teamHeading: "ریسکیو ٹیم کنسول",
+      teamDesc: "ایجنٹ کی روانگی کی تصدیق کریں، این جی او درج کریں اور کھانے کی تصویر اپلوڈ کریں۔",
+      liveHeading: "لائیو ٹریکر اور ڈیلیوری تصویر",
+      liveDesc: "ایجنٹ، پک اپ کی حالت، این جی او اور کھانے کی تصویر براہِ راست دیکھیں۔",
       chatHeader: "🤖 آہار مددگار بوٹ",
       chatToggle: "💬 مدد لیں (Bot)",
       chatPlaceholder: "اپنا سوال لکھیں...",
@@ -582,7 +714,7 @@
       botTime: "تیار شدہ کھانا محفوظ رکھنے کے لیے 3 سے 4 گھنٹوں کے اندر پک اپ ہو جانا بہتر ہے۔",
       botNgo: "بچا ہوا کھانا قریبی این جی اوز اور شیلٹرز تک لوکیشن کے ساتھ پہنچایا جاتا ہے۔",
       botGps: "ٹیب 1 میں 'میری موجودہ GPS لوکیشن حاصل کریں' دبائیں اور براؤزر میں لوکیشن کی اجازت دیں۔",
-      botTeam: "ریسکیو ٹیم ٹیب 2 سے پک اپ کی تصدیق کرتی ہے، ایجنٹ و این جی او لوکیشن لکھتی ہے اور تصویر اپلوڈ کرتی ہے۔",
+      botTeam: "ریسکیو ٹیم ٹیب 2 سے ایجنٹ کی تصدیق کرتی ہے، این جی او لکھتی ہے اور کھانے کی تصویر اپلوڈ کرتی ہے۔",
       botDefault: "آپ کے تعاون کا شکریہ! ٹیب 1 سے درخواست بھیجیں یا WhatsApp سے لوکیشن شیئر کریں۔",
       lblFood: "کھانا",
       lblPrepared: "تیار کرنے کا وقت",
@@ -593,22 +725,36 @@
       lblDeliveredTo: "پہنچایا گیا این جی او",
       lblDonatedFood: "عطیہ شدہ کھانا",
       lblStatus: "حالت",
-      btnConfirm: "✅ پک اپ کی تصدیق کریں",
+      btnConfirm: "✅ ریسکیو ایجنٹ روانہ ہو چکے ہیں",
       btnNgoGps: "📍 این جی او GPS لیں",
-      lblUploadPhoto: "📸 پک اپ / ڈیلیوری تصویر اپلوڈ کریں:",
-      proofHeading: "✅ لائیو پک اپ اور ڈیلیوری تصویر:",
-      waitingPhoto: "ریسکیو ٹیم کی تصویر کا انتظار ہے...",
+      lblUploadPhoto: "📸 پک اپ مکمل — کھانے کی تصویر اپلوڈ کریں:",
+      proofHeading: "✅ پک اپ اور کھانے کی تصویر:",
+      waitingPhoto: "پک اپ کے بعد ریسکیو ٹیم کھانے کی تصویر شامل کرے گی...",
       openMaps: "📍 Google Maps کھولیں",
       notProvided: "دستیاب نہیں",
-      unassigned: "طے نہیں",
-      pendingNgo: "طے ہونا باقی",
+      unassigned: "ایجنٹ مقرر ہو رہے ہیں...",
+      pendingNgo: "پک اپ کے وقت طے ہوگا",
       promptAgent: "ریسکیو ایجنٹ کا نام درج کریں:",
       promptNgo: "این جی او / شیلٹر کا نام درج کریں:",
-      promptNgoLoc: "این جی او کی لوکیشن / Google Maps لنک درج کریں:"
+      promptNgoLoc: "این جی او کی لوکیشن / Google Maps لنک درج کریں:",
+      thanksTitle: "🙏 آپ کے عطیہ کھانے کے لیے بے حد شکریہ!",
+      thanksBody: "آپ کی درخواست لائیو ہو گئی ہے۔ ہمارا ریسکیو ایجنٹ جلد (تقریباً 5–10 منٹ میں) پہنچ کر کھانا لے جائے گا اور تصویر و این جی او اپڈیٹ دے گا۔",
+      step1: "1. درخواست بھیجی گئی",
+      step2: "2. ایجنٹ پک اپ",
+      step3: "3. تصویر اور این جی او",
+      viewLiveBtn: "👀 لائیو صورتحال دیکھیں"
     }
   };
 
   let currentLang = "en";
+
+  function pickTimeWindow(val, btnEl) {
+    document.getElementById("cookedTime").value = val;
+    document.querySelectorAll("#timeChips .time-chip").forEach(function(el) {
+      el.classList.remove("active");
+    });
+    if (btnEl) btnEl.classList.add("active");
+  }
 
   function setLanguage(lang) {
     currentLang = TRANSLATIONS[lang] ? lang : "en";
@@ -625,6 +771,8 @@
     document.getElementById("tabBtnLive").textContent = t.tabLive;
 
     document.getElementById("donorHeading").textContent = t.donorHeading;
+    document.getElementById("etaText").textContent = t.etaText;
+    document.getElementById("etaBadge").textContent = t.etaBadge;
     document.getElementById("lblDonorName").textContent = t.lblDonorName;
     document.getElementById("lblPhone").textContent = t.lblPhone;
     document.getElementById("lblFoodDetails").textContent = t.lblFoodDetails;
@@ -658,7 +806,13 @@
     document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
     document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
     document.getElementById(tabId).classList.remove('hidden');
-    btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const map = { donor: "tabBtnDonor", team: "tabBtnTeam", live: "tabBtnLive" };
+      const targetBtn = document.getElementById(map[tabId]);
+      if (targetBtn) targetBtn.classList.add('active');
+    }
   }
 
   function updateWhatsAppLink() {
@@ -693,6 +847,23 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function showDonorThankYou(donorName, foodDetails) {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    const box = document.getElementById("donorThankYou");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <h3>${escapeHtml(t.thanksTitle)}</h3>
+      <p style="margin:6px 0;"><strong>${escapeHtml(donorName)}</strong> — ${escapeHtml(foodDetails)}</p>
+      <p style="margin:6px 0;font-size:0.9rem;">${escapeHtml(t.thanksBody)}</p>
+      <div class="stepper">
+        <div class="step-pill done">${escapeHtml(t.step1)}</div>
+        <div class="step-pill">${escapeHtml(t.step2)}</div>
+        <div class="step-pill">${escapeHtml(t.step3)}</div>
+      </div>
+      <button type="button" class="btn btn-confirm" onclick="showTab('live')">${escapeHtml(t.viewLiveBtn)}</button>
+    `;
   }
 
   document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
@@ -778,6 +949,7 @@
   let latestDocs = [];
 
   window.submitRequest = async function() {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
     const btn = document.getElementById('submitBtn');
     const donorName = document.getElementById('donorName').value.trim();
     const phone = document.getElementById('phone').value.trim();
@@ -791,14 +963,14 @@
     }
 
     btn.disabled = true;
-    btn.textContent = "Sending...";
+    btn.textContent = t.sendingBtn;
 
     try {
       await addDoc(collection(db, "food_requests"), {
         donorName,
         phone,
         foodDetails,
-        cookedTime: cookedTime || "Not specified",
+        cookedTime: cookedTime || "Afternoon",
         location,
         status: "Pending",
         agentName: "",
@@ -807,11 +979,11 @@
         photoUrl: "",
         createdAt: serverTimestamp()
       });
-      alert("✅ Request sent to Cloud! Click '2. Rescue Team Panel' or '3. Live Donor Display' to view it.");
+
+      showDonorThankYou(donorName, foodDetails);
       document.getElementById('donorName').value = "";
       document.getElementById('phone').value = "";
       document.getElementById('foodDetails').value = "";
-      document.getElementById('cookedTime').value = "";
       updateWhatsAppLink();
     } catch (e) {
       alert("Cloud Error: " + e.message);
@@ -888,7 +1060,7 @@
             ngoLocation: ngoLoc,
             photoUrl: compressedBase64
           });
-          alert("📸 Pickup & NGO delivery details uploaded to Cloud!");
+          alert("📸 Food photo & NGO delivery details updated live!");
         } catch (e) {
           alert("Photo upload error: " + e.message);
         }
@@ -922,7 +1094,6 @@
       const data = item.data;
       const id = item.id;
       const safeName = escapeHtml(data.donorName);
-      const safePhone = escapeHtml(data.phone || t.notProvided);
       const safeFood = escapeHtml(data.foodDetails);
       const safeTime = escapeHtml(data.cookedTime || t.notProvided);
       const safeAgent = escapeHtml(data.agentName || t.unassigned);
@@ -936,7 +1107,7 @@
       teamList.innerHTML += `
         <div class="card">
           <span class="badge ${safeStatus}">${safeStatus}</span>
-          <h3>${safeName} (${safePhone})</h3>
+          <h3>${safeName}</h3>
           <p><strong>${t.lblFood}:</strong> ${safeFood}</p>
           <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
           <p><strong>${t.lblLocationCard}:</strong> ${pickupMapLink}</p>
@@ -956,6 +1127,7 @@
           <p><strong>${t.lblStatus}:</strong> <span class="badge ${safeStatus}">${safeStatus}</span></p>
           <h3>${safeName}</h3>
           <p><strong>${t.lblDonatedFood}:</strong> ${safeFood}</p>
+          <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
           <p><strong>${t.lblAgent}:</strong> ${safeAgent}</p>
           <p><strong>${t.lblDeliveredTo}:</strong> ${safeNGO}</p>
           <p><strong>${t.lblNgoLocation}:</strong> ${ngoMapLink}</p>
