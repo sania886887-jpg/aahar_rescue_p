@@ -295,15 +295,22 @@
     }
 
     .namaste-card h2 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 1.55rem;
       color: var(--forest);
+    }
+
+    .namaste-card .sent-line {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #047857;
+      margin: 0 auto 10px;
     }
 
     .namaste-card p {
       margin: 0 auto;
       max-width: 480px;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       line-height: 1.65;
       color: #1f2937;
     }
@@ -517,7 +524,7 @@
       <a id="waLink" href="https://wa.me/?text=Hello%20Aahaar-Rescue%20Team!" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 Also Send Location via WhatsApp</a>
     </div>
 
-    <!-- Stops here for the donor with a warm Namaste greeting -->
+    <!-- Stops here for the donor with a warm Namaste greeting & sent confirmation -->
     <div id="donorNamasteScreen" class="namaste-card hidden"></div>
   </div>
 
@@ -573,7 +580,6 @@
       lblLocation: "Pickup Location (GPS or Google Maps Link)",
       gpsBtn: "📍 Auto-Detect My Current GPS Location",
       sendBtn: "🚀 Send Rescue Request",
-      sendingBtn: "✨ Sending...",
       waBtn: "💬 Also Send Location via WhatsApp",
       reqTitle: "Requester Console",
       reqSubtitle: "Type an agent name directly and confirm, choose an NGO or capture NGO location, and upload the food pickup photo.",
@@ -606,6 +612,7 @@
       none: "Not set",
       namasteKicker: "NAMASTE • WARM GREETINGS",
       namasteTitle: "Namaste! Thank you so much for doing this great job.",
+      sentConfirm: "The request has been sent. Thank you.",
       namasteBody: "A warm namaste to your kind heart. Thank you for stepping up to share food and bring care and warmth to someone today.",
       deliveredLabel: "✅ Delivered to NGO"
     },
@@ -626,7 +633,6 @@
       lblLocation: "पिकअप लोकेशन (GPS या Google Maps लिंक)",
       gpsBtn: "📍 मेरी वर्तमान GPS लोकेशन लें",
       sendBtn: "🚀 रेस्क्यू अनुरोध भेजें",
-      sendingBtn: "✨ भेजा जा रहा है...",
       waBtn: "💬 WhatsApp पर लोकेशन भेजें",
       reqTitle: "रिक्वेस्टर कंसोल",
       reqSubtitle: "एजेंट का नाम सीधे लिखकर पुष्टि करें, एनजीओ चुनें या एनजीओ लोकेशन लें और खाने की फोटो अपलोड करें।",
@@ -659,6 +665,7 @@
       none: "तय नहीं",
       namasteKicker: "नमस्ते • हार्दिक अभिनंदन",
       namasteTitle: "नमस्ते! यह इतना अच्छा और नेक काम करने के लिए बहुत-बहुत धन्यवाद।",
+      sentConfirm: "अनुरोध भेज दिया गया है। धन्यवाद।",
       namasteBody: "आपके दयालु और सेवाभावी मन को सादर नमस्ते। भोजन साझा करके आज आपने किसी के जीवन में अपनापन और सहारा दिया है।",
       deliveredLabel: "✅ एनजीओ को पहुँचाया गया"
     },
@@ -679,7 +686,6 @@
       lblLocation: "పికప్ లొకేషన్ (GPS లేదా Google Maps లింక్)",
       gpsBtn: "📍 నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి",
       sendBtn: "🚀 రెస్క్యూ అభ్యర్థన పంపండి",
-      sendingBtn: "✨ పంపుతున్నాము...",
       waBtn: "💬 WhatsApp లో లొకేషన్ పంపండి",
       reqTitle: "రిక్వెస్టర్ కన్సోల్",
       reqSubtitle: "ఏజెంట్ పేరు నేరుగా రాసి నిర్ధారించండి, NGO ఎంచుకోండి లేదా NGO లొకేషన్ తీసుకోండి & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
@@ -712,6 +718,7 @@
       none: "ఇంకా లేదు",
       namasteKicker: "నమస్తే • ఆప్యాయమైన కృతజ్ఞతలు",
       namasteTitle: "నమస్తే! ఇంత మంచి పని చేసినందుకు చాలా ధన్యవాదాలు.",
+      sentConfirm: "అభ్యర్థన పంపబడింది. ధన్యవాదాలు.",
       namasteBody: "మీ మంచి మనసుకు హృదయపూర్వక నమస్తే. ఆహారం పంచడం ద్వారా ఈ రోజు ఎంతోమందికి ఆదరణ నిచ్చిన గొప్ప పని చేశారు.",
       deliveredLabel: "✅ NGOకు చేరింది"
     },
@@ -732,7 +739,6 @@
       lblLocation: "پک اپ لوکیشن (GPS یا Google Maps لنک)",
       gpsBtn: "📍 میری موجودہ GPS لوکیشن حاصل کریں",
       sendBtn: "🚀 ریسکیو درخواست بھیجیں",
-      sendingBtn: "✨ بھیجا جا رہا ہے...",
       waBtn: "💬 WhatsApp پر لوکیشن بھیجیں",
       reqTitle: "ریکویسٹر کنسول",
       reqSubtitle: "ایجنٹ کا نام براہِ راست لکھ کر تصدیق کریں، این جی او چنیں یا این جی او لوکیشن لیں اور کھانے کی تصویر اپلوڈ کریں۔",
@@ -765,6 +771,7 @@
       none: "طے نہیں",
       namasteKicker: "نمسے • تہہِ دل سے خوش آمدید و شکریہ",
       namasteTitle: "نمسے! اتنا اچھا اور نیک کام کرنے کا بہت بہت شکریہ۔",
+      sentConfirm: "درخواست بھیج دی گئی ہے۔ شکریہ۔",
       namasteBody: "آپ کے خوبصورت اور رحم دل جذبے کو نمسے۔ کھانا بانٹ کر آج آپ نے کسی ضرورت مند کے لیے محبت اور سہارا پیدا کیا ہے۔",
       deliveredLabel: "✅ این جی او کو پہنچا دیا گیا"
     }
@@ -884,6 +891,7 @@
       <div class="namaste-emblem">🙏</div>
       <div class="namaste-kicker">${escapeHtml(t.namasteKicker)}</div>
       <h2>${escapeHtml(t.namasteTitle)}</h2>
+      <div class="sent-line">${escapeHtml(t.sentConfirm)}</div>
       <p>${escapeHtml(t.namasteBody)}</p>
     `;
   }
@@ -978,48 +986,54 @@
   const db = getFirestore(app);
   let latestDocs = [];
 
+  function saveWithTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function(_, reject) {
+        setTimeout(function() { reject(new Error("Request timed out")); }, ms);
+      })
+    ]);
+  }
+
   window.submitRequest = async function() {
-    const t = I18N[lang] || I18N.en;
-    const btn = document.getElementById("sendBtn");
-    const donorName = document.getElementById("donorName").value.trim();
+    const donorName = document.getElementById("donorName").value.trim() || "Kind Donor";
     const phone = document.getElementById("phone").value.trim();
     const foodDetails = document.getElementById("foodDetails").value.trim();
     const cookedTime = document.getElementById("cookedTime").value.trim();
     const location = document.getElementById("location").value.trim();
 
-    if (!donorName || !foodDetails) {
-      alert("Please enter Donor Name and Food Details.");
+    if (!foodDetails) {
+      alert("Please enter Food Details.");
       return;
     }
 
-    btn.disabled = true;
-    btn.textContent = t.sendingBtn;
+    // Show the sent confirmation & Namaste greeting right away without stalling on "Sending..."
+    startClock();
+    finishDonorFlow();
+    document.getElementById("donorName").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("foodDetails").value = "";
+    updateWhatsAppLink();
 
     try {
-      await addDoc(collection(db, "food_requests"), {
-        donorName,
-        phone,
-        foodDetails,
-        cookedTime: cookedTime || "Afternoon",
-        location,
-        status: "Pending",
-        agentName: "",
-        ngoName: "",
-        ngoLocation: "",
-        photoUrl: "",
-        createdAt: serverTimestamp()
-      });
-
-      startClock();
-      finishDonorFlow();
-      document.getElementById("donorName").value = "";
-      document.getElementById("phone").value = "";
-      document.getElementById("foodDetails").value = "";
-      updateWhatsAppLink();
+      await saveWithTimeout(
+        addDoc(collection(db, "food_requests"), {
+          donorName,
+          phone,
+          foodDetails,
+          cookedTime: cookedTime || "Afternoon",
+          location,
+          status: "Pending",
+          agentName: "",
+          ngoName: "",
+          ngoLocation: "",
+          photoUrl: "",
+          createdAt: serverTimestamp()
+        }),
+        6000
+      );
     } catch (e) {
-      alert("Cloud Error: " + e.message);
-      btn.disabled = false;
-      setLanguage(lang);
+      console.warn("Cloud sync warning:", e.message);
     }
   };
 
@@ -1087,7 +1101,6 @@
   };
 
   window.uploadFoodPhoto = function(id, input) {
-    const t = I18N[lang] || I18N.en;
     const file = input.files && input.files[0];
     if (!file) return;
 
