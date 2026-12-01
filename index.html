@@ -162,11 +162,32 @@
     .eta-pill {
       background: var(--accent);
       color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #c2410c;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
 
     .chip-row {
@@ -177,7 +198,7 @@
       margin-bottom: 10px;
     }
 
-    .time-chip {
+    .time-chip, .ngo-chip {
       padding: 8px 13px;
       border-radius: 999px;
       border: 1.5px solid #d1d5db;
@@ -189,10 +210,27 @@
       transition: all 0.15s ease;
     }
 
-    .time-chip.active {
+    .time-chip.active, .ngo-chip.active {
       background: #e6f8f0;
       border-color: var(--primary);
       color: #065f46;
+    }
+
+    .ngo-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     label {
@@ -398,7 +436,7 @@
 <body>
 
 <header>
-  <div class="header-badge" id="headerBadge">⚡ 5–10 Min Fast Rescue • Zero Food Waste</div>
+  <div class="header-badge" id="headerBadge">⚡ 10-Min Rescue Countdown • Zero Food Waste</div>
   <h1 id="mainTitle">🍲 Aahaar-Rescue (Live Cloud Portal)</h1>
   <p id="mainSubtitle">Donate → Rescue Agent Arrives → Photo Proof & NGO Delivery</p>
   <div class="lang-bar">
@@ -425,7 +463,7 @@
 
     <div class="eta-banner">
       <span id="etaText">Nearby rescue agents respond fast so fresh meals reach hungry people safely.</span>
-      <span class="eta-pill" id="etaBadge">⚡ 5–10 mins</span>
+      <span class="eta-pill" id="liveDispatchClock">⏱️ 10:00</span>
     </div>
 
     <label for="donorName" id="lblDonorName">Donor / Venue Name</label>
@@ -460,7 +498,7 @@
   <div id="team" class="tab-section hidden">
     <div class="card">
       <h2 id="teamHeading">Rescue Team Console</h2>
-      <p id="teamDesc" style="font-size:0.9rem;color:#4b5563;">Confirm when your agent is on the way, record NGO delivery, and upload the food pickup photo.</p>
+      <p id="teamDesc" style="font-size:0.9rem;color:#4b5563;">Confirm when your agent is on the way, quick-pick an NGO, and upload the food pickup photo.</p>
     </div>
     <div id="teamList">Loading live cloud requests...</div>
   </div>
@@ -469,7 +507,7 @@
   <div id="live" class="tab-section hidden">
     <div class="card">
       <h2 id="liveHeading">Live Rescue Tracker & Delivery Proof</h2>
-      <p id="liveDesc" style="font-size:0.9rem;color:#4b5563;">Track your rescue agent, arrival status, NGO delivery, and food photo proof live.</p>
+      <p id="liveDesc" style="font-size:0.9rem;color:#4b5563;">Track the 10-minute rescue countdown, assigned agent, NGO delivery, and food photo proof live.</p>
     </div>
     <div id="donorFeed">Loading live status...</div>
   </div>
@@ -491,10 +529,18 @@
 </div>
 
 <script>
+  const RESCUE_WINDOW_SECONDS = 10 * 60;
+  const QUICK_NGOS = [
+    "Robin Hood Army",
+    "Akshaya Patra",
+    "Local Shelter Home",
+    "Children's Orphanage"
+  ];
+
   const TRANSLATIONS = {
     en: {
       dir: "ltr",
-      headerBadge: "⚡ 5–10 Min Fast Rescue • Zero Food Waste",
+      headerBadge: "⚡ 10-Min Rescue Countdown • Zero Food Waste",
       title: "🍲 Aahaar-Rescue (Live Cloud Portal)",
       subtitle: "Donate → Rescue Agent Arrives → Photo Proof & NGO Delivery",
       langLabel: "Language / भाषा / భాష / اردو:",
@@ -503,7 +549,6 @@
       tabLive: "3. Live Status",
       donorHeading: "Share Surplus Food in Seconds",
       etaText: "Nearby rescue agents respond fast so fresh meals reach hungry people safely.",
-      etaBadge: "⚡ 5–10 mins",
       lblDonorName: "Donor / Venue Name",
       lblPhone: "Contact Number (kept private on public cards)",
       lblFoodDetails: "Food Details & Servings",
@@ -514,9 +559,9 @@
       sendingBtn: "✨ Sending your kindness to nearby rescue heroes...",
       waBtn: "💬 Also Send Location via WhatsApp",
       teamHeading: "Rescue Team Console",
-      teamDesc: "Confirm when your agent is on the way, record NGO delivery, and upload the food pickup photo.",
+      teamDesc: "Confirm when your agent is on the way, quick-pick an NGO, and upload the food pickup photo.",
       liveHeading: "Live Rescue Tracker & Delivery Proof",
-      liveDesc: "Track your rescue agent, arrival status, NGO delivery, and food photo proof live.",
+      liveDesc: "Track the 10-minute rescue countdown, assigned agent, NGO delivery, and food photo proof live.",
       chatHeader: "🤖 Aahaar AI Assistant",
       chatToggle: "💬 Ask Aahaar Bot",
       chatPlaceholder: "Type a message...",
@@ -525,7 +570,7 @@
       botTime: "Freshly cooked event food should ideally be picked up within 3–4 hours of preparation to ensure quality and safety.",
       botNgo: "Surplus food is delivered directly to nearby verified shelters, orphanages, and NGOs with location tracking.",
       botGps: "Click 'Auto-Detect My Current GPS Location' in Tab 1, and allow location permission when your browser asks.",
-      botTeam: "Rescue team members use Tab 2 to confirm agent arrival, add NGO details, and upload the food pickup photo.",
+      botTeam: "Rescue team members use Tab 2 to confirm agent arrival, pick an NGO, and upload the food pickup photo.",
       botDefault: "Thank you for your kindness! Submit a food request in Tab 1 or share your location via WhatsApp.",
       lblFood: "Food",
       lblPrepared: "Cooked Time",
@@ -538,26 +583,31 @@
       lblStatus: "Status",
       btnConfirm: "✅ Rescue Agent On The Way",
       btnNgoGps: "📍 Detect NGO GPS",
+      lblQuickNgo: "🏢 Quick-Select NGO:",
+      lblCustomNgo: "Or type NGO / Shelter name:",
+      btnSaveNgo: "💾 Save Selected NGO",
       lblUploadPhoto: "📸 Pickup Done — Upload Food Photo:",
       proofHeading: "✅ Food Picked Up & Delivery Photo:",
       waitingPhoto: "Rescue team will add the food picture once picked up...",
       openMaps: "📍 Open Google Maps",
       notProvided: "Not provided",
       unassigned: "Assigning rescue agent...",
-      pendingNgo: "Assigned on pickup",
+      pendingNgo: "Select or assign on pickup",
       promptAgent: "Enter Rescue Agent Name:",
       promptNgo: "Enter Destination NGO / Shelter Name:",
       promptNgoLoc: "Enter Destination NGO Geolocation (Google Maps link or address):",
       thanksTitle: "🙏 Thank you so much for your donation!",
-      thanksBody: "Your food rescue request is live. Our rescue agent will arrive and pick up the food shortly (estimated response 5–10 mins), then share the food picture & NGO delivery update.",
+      thanksBody: "Your food rescue request is live with a 10-minute rescue target. Our rescue agent will arrive and pick up the food shortly, then share the food picture & NGO delivery update.",
       step1: "1. Donation Sent",
       step2: "2. Agent Pickup",
       step3: "3. Food Photo & NGO",
-      viewLiveBtn: "👀 Track Live Status"
+      viewLiveBtn: "👀 Track Live Status",
+      deliveredTimer: "✅ Delivered to NGO",
+      arrivingSoon: "⚡ Rescue in ~10m"
     },
     hi: {
       dir: "ltr",
-      headerBadge: "⚡ 5–10 मिनट में त्वरित मदद • अन्न बर्बाद न हो",
+      headerBadge: "⚡ 10-मिनट रेस्क्यू काउंटडाउन • अन्न बर्बाद न हो",
       title: "🍲 आहार-रेस्क्यू (लाइव फूड रेस्क्यू पोर्टल)",
       subtitle: "दान करें → रेस्क्यू एजेंट पहुँचे → फोटो और एनजीओ डिलीवरी",
       langLabel: "भाषा / Language / భాష / اردو:",
@@ -566,7 +616,6 @@
       tabLive: "3. लाइव स्थिति",
       donorHeading: "बचा हुआ भोजन तुरंत साझा करें",
       etaText: "नज़दीकी रेस्क्यू एजेंट जल्द पहुँचकर सुरक्षित भोजन ज़रूरतमंदों तक पहुँचाते हैं।",
-      etaBadge: "⚡ 5–10 मिनट",
       lblDonorName: "दाता / कार्यक्रम स्थल का नाम",
       lblPhone: "मोबाइल नंबर (सार्वजनिक कार्ड पर सुरक्षित)",
       lblFoodDetails: "खाने का विवरण और मात्रा",
@@ -577,9 +626,9 @@
       sendingBtn: "✨ आपकी सेवा का संदेश रेस्क्यू टीम को भेजा जा रहा है...",
       waBtn: "💬 WhatsApp पर लोकेशन भेजें",
       teamHeading: "रेस्क्यू टीम कंसोल",
-      teamDesc: "एजेंट के निकलने की पुष्टि करें, एनजीओ जोड़ें और खाने की फोटो अपलोड करें।",
+      teamDesc: "एजेंट के निकलने की पुष्टि करें, एनजीओ चुनें और खाने की फोटो अपलोड करें।",
       liveHeading: "लाइव ट्रैकर और डिलीवरी फोटो",
-      liveDesc: "रेस्क्यू एजेंट, पिकअप स्थिति, एनजीओ और खाने की फोटो लाइव देखें।",
+      liveDesc: "10-मिनट काउंटडाउन, रेस्क्यू एजेंट, एनजीओ और खाने की फोटो लाइव देखें।",
       chatHeader: "🤖 आहार सहायता बॉट",
       chatToggle: "💬 मदद लें (Bot)",
       chatPlaceholder: "अपना सवाल लिखें...",
@@ -588,7 +637,7 @@
       botTime: "बनाया गया खाना सुरक्षित रखने के लिए 3–4 घंटे के भीतर पिकअप हो जाना बेहतर रहता है।",
       botNgo: "बचा हुआ खाना पास के एनजीओ, शेल्टर और अनाथालयों तक लोकेशन सहित पहुँचाया जाता है।",
       botGps: "टैब 1 में 'मेरी वर्तमान GPS लोकेशन लें' दबाएं और ब्राउज़र में लोकेशन की अनुमति दें।",
-      botTeam: "रेस्क्यू टीम टैब 2 से एजेंट की पुष्टि करती है, एनजीओ जोड़ती है और खाने की फोटो अपलोड करती है।",
+      botTeam: "रेस्क्यू टीम टैब 2 से एजेंट की पुष्टि करती है, एनजीओ चुनती है और खाने की फोटो अपलोड करती है।",
       botDefault: "आपके सहयोग के लिए धन्यवाद! टैब 1 से अनुरोध भेजें या WhatsApp से लोकेशन साझा करें।",
       lblFood: "खाना",
       lblPrepared: "बनाने का समय",
@@ -601,6 +650,9 @@
       lblStatus: "स्थिति",
       btnConfirm: "✅ रेस्क्यू एजेंट निकल चुके हैं",
       btnNgoGps: "📍 एनजीओ GPS लें",
+      lblQuickNgo: "🏢 झटपट एनजीओ चुनें:",
+      lblCustomNgo: "या एनजीओ / शेल्टर का नाम लिखें:",
+      btnSaveNgo: "💾 चुना हुआ एनजीओ सेव करें",
       lblUploadPhoto: "📸 पिकअप हो गया — खाने की फोटो अपलोड करें:",
       proofHeading: "✅ पिकअप और खाने की फोटो:",
       waitingPhoto: "पिकअप के बाद रेस्क्यू टीम यहाँ खाने की फोटो डालेगी...",
@@ -612,24 +664,25 @@
       promptNgo: "एनजीओ / शेल्टर का नाम दर्ज करें:",
       promptNgoLoc: "एनजीओ की लोकेशन / Google Maps लिंक दर्ज करें:",
       thanksTitle: "🙏 आपके भोजन दान के लिए हृदय से धन्यवाद!",
-      thanksBody: "आपका अनुरोध दर्ज हो गया है। हमारा रेस्क्यू एजेंट जल्द (लगभग 5–10 मिनट में) पहुँचकर खाना ले जाएगा और फोटो व एनजीओ अपडेट साझा करेगा।",
+      thanksBody: "आपका अनुरोध 10-मिनट रेस्क्यू लक्ष्य के साथ लाइव हो गया है। हमारा रेस्क्यू एजेंट जल्द पहुँचकर खाना ले जाएगा और फोटो व एनजीओ अपडेट साझा करेगा।",
       step1: "1. अनुरोध भेजा गया",
       step2: "2. एजेंट पिकअप",
       step3: "3. फोटो और एनजीओ",
-      viewLiveBtn: "👀 लाइव स्थिति देखें"
+      viewLiveBtn: "👀 लाइव स्थिति देखें",
+      deliveredTimer: "✅ एनजीओ को पहुँचाया गया",
+      arrivingSoon: "⚡ ~10 मिनट में रेस्क्यू"
     },
     te: {
       dir: "ltr",
-      headerBadge: "⚡ 5–10 నిమిషాల్లో వేగవంతమైన సహాయం • ఆహారం వృథా కాకూడదు",
+      headerBadge: "⚡ 10-నిమిషాల రెస్క్యూ కౌంట్‌డౌన్ • ఆహారం వృథా కాకూడదు",
       title: "🍲 ఆహార్-రెస్క్యూ (లైవ్ ఫుడ్ రెస్క్యూ పోర్టల్)",
       subtitle: "దానం చేయండి → రెస్క్యూ ఏజెంట్ రాక → ఫోటో & NGO డెలివరీ",
-      langLabel: "భాష / Language / भाषा / اردو:",
+      langLabel: "భాష / Language / భాష / اردو:",
       tabDonor: "1. ఆహార దానం",
       tabTeam: "2. రెస్క్యూ టీమ్",
       tabLive: "3. లైవ్ స్థితి",
       donorHeading: "మిగిలిన ఆహారాన్ని వెంటనే పంచండి",
       etaText: "సమీప రెస్క్యూ ఏజెంట్లు వేగంగా స్పందించి ఆహారాన్ని అవసరమైన వారికి చేరుస్తారు.",
-      etaBadge: "⚡ 5–10 నిమిషాలు",
       lblDonorName: "దాత / ఫంక్షన్ హాల్ పేరు",
       lblPhone: "ఫోన్ నంబర్ (కార్డులలో దాచబడుతుంది)",
       lblFoodDetails: "ఆహార వివరాలు & పరిమాణం",
@@ -640,9 +693,9 @@
       sendingBtn: "✨ మీ దాన వివరాలను రెస్క్యూ టీమ్‌కు పంపుతున్నాము...",
       waBtn: "💬 WhatsApp లో లొకేషన్ పంపండి",
       teamHeading: "రెస్క్యూ టీమ్ కన్సోల్",
-      teamDesc: "ఏజెంట్ బయలుదేరినట్లు నిర్ధారించండి, NGO వివరాలు & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
+      teamDesc: "ఏజెంట్ బయలుదేరినట్లు నిర్ధారించండి, NGO ఎంచుకోండి & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
       liveHeading: "లైవ్ ట్రాకర్ & డెలివరీ ఫోటో",
-      liveDesc: "ఏజెంట్, పికప్ స్థితి, NGO మరియు ఆహార ఫోటోను ప్రత్యక్షంగా చూడండి.",
+      liveDesc: "10-నిమిషాల కౌంట్‌డౌన్, ఏజెంట్, NGO మరియు ఆహార ఫోటోను ప్రత్యక్షంగా చూడండి.",
       chatHeader: "🤖 ఆహార్ సహాయ బాట్",
       chatToggle: "💬 సహాయం అడగండి",
       chatPlaceholder: "మీ సందేశం రాయండి...",
@@ -651,7 +704,7 @@
       botTime: "వండిన ఆహారం సురక్షితంగా ఉండటానికి 3–4 గంటల్లోపు పికప్ చేయడం మంచిది.",
       botNgo: "మిగిలిన ఆహారాన్ని దగ్గరలోని NGOలు, ఆశ్రమాలకు లొకేషన్‌తో పాటు అందజేస్తారు.",
       botGps: "టాబ్ 1 లో 'నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి' నొక్కి, బ్రౌజర్‌లో లొకేషన్ అనుమతి ఇవ్వండి.",
-      botTeam: "రెస్క్యూ బృందం టాబ్ 2 ద్వారా ఏజెంట్ నిర్ధారిస్తుంది, NGO జోడించి ఆహార ఫోటో అప్‌లోడ్ చేస్తుంది.",
+      botTeam: "రెస్క్యూ బృందం టాబ్ 2 ద్వారా ఏజెంట్ నిర్ధారిస్తుంది, NGO ఎంచుకొని ఆహార ఫోటో అప్‌లోడ్ చేస్తుంది.",
       botDefault: "మీ సహకారానికి ధన్యవాదాలు! టాబ్ 1 లో వివరాలు పంపండి లేదా WhatsApp ద్వారా లొకేషన్ షేర్ చేయండి.",
       lblFood: "ఆహారం",
       lblPrepared: "వండిన సమయం",
@@ -664,6 +717,9 @@
       lblStatus: "స్థితి",
       btnConfirm: "✅ రెస్క్యూ ఏజెంట్ బయలుదేరారు",
       btnNgoGps: "📍 NGO GPS తీసుకోండి",
+      lblQuickNgo: "🏢 వేగంగా NGO ఎంచుకోండి:",
+      lblCustomNgo: "లేదా NGO / షెల్టర్ పేరు రాయండి:",
+      btnSaveNgo: "💾 ఎంచుకున్న NGO సేవ్ చేయండి",
       lblUploadPhoto: "📸 పికప్ పూర్తయింది — ఆహార ఫోటో అప్‌లోడ్ చేయండి:",
       proofHeading: "✅ పికప్ & ఆహార ఫోటో:",
       waitingPhoto: "పికప్ తర్వాత రెస్క్యూ టీమ్ ఆహార ఫోటో చేరుస్తుంది...",
@@ -675,15 +731,17 @@
       promptNgo: "NGO / షెల్టర్ పేరు రాయండి:",
       promptNgoLoc: "NGO లొకేషన్ / Google Maps లింక్ రాయండి:",
       thanksTitle: "🙏 మీ ఆహార దానానికి చాలా ధన్యవాదాలు!",
-      thanksBody: "మీ అభ్యర్థన నమోదైంది. మా రెస్క్యూ ఏజెంట్ త్వరలో (సుమారు 5–10 నిమిషాల్లో) వచ్చి ఆహారం తీసుకుంటారు మరియు ఫోటో & NGO అప్‌డేట్ ఇస్తారు.",
+      thanksBody: "మీ అభ్యర్థన 10-నిమిషాల రెస్క్యూ లక్ష్యంతో నమోదైంది. మా రెస్క్యూ ఏజెంట్ త్వరలో వచ్చి ఆహారం తీసుకుంటారు మరియు ఫోటో & NGO అప్‌డేట్ ఇస్తారు.",
       step1: "1. అభ్యర్థన పంపబడింది",
       step2: "2. ఏజెంట్ పికప్",
       step3: "3. ఫోటో & NGO",
-      viewLiveBtn: "👀 లైవ్ స్థితి చూడండి"
+      viewLiveBtn: "👀 లైవ్ స్థితి చూడండి",
+      deliveredTimer: "✅ NGOకు చేరింది",
+      arrivingSoon: "⚡ ~10 నిమిషాల్లో రెస్క్యూ"
     },
     ur: {
       dir: "rtl",
-      headerBadge: "⚡ 5–10 منٹ میں تیز امداد • کھانا ضائع نہ ہو",
+      headerBadge: "⚡ 10 منٹ ریسکیو کاؤنٹ ڈاؤن • کھانا ضائع نہ ہو",
       title: "🍲 آہار ریسکیو (لائیو فوڈ ریسکیو پورٹل)",
       subtitle: "عطیہ دیں → ریسکیو ایجنٹ آمد → تصویر اور این جی او ڈیلیوری",
       langLabel: "اردو / Language / भाषा / భాష:",
@@ -692,7 +750,6 @@
       tabLive: "3. لائیو صورتحال",
       donorHeading: "بچا ہوا کھانا فوراً شیئر کریں",
       etaText: "قریبی ریسکیو ایجنٹ جلد پہنچ کر کھانا ضرورتمندوں تک پہنچاتے ہیں۔",
-      etaBadge: "⚡ 5–10 منٹ",
       lblDonorName: "عطیہ دہندہ / ہال کا نام",
       lblPhone: "فون نمبر (عوامی کارڈ پر محفوظ)",
       lblFoodDetails: "کھانے کی تفصیل اور مقدار",
@@ -703,9 +760,9 @@
       sendingBtn: "✨ آپ کا عطیہ پیغام ریسکیو ٹیم کو بھیجا جا رہا ہے...",
       waBtn: "💬 WhatsApp پر لوکیشن بھیجیں",
       teamHeading: "ریسکیو ٹیم کنسول",
-      teamDesc: "ایجنٹ کی روانگی کی تصدیق کریں، این جی او درج کریں اور کھانے کی تصویر اپلوڈ کریں۔",
+      teamDesc: "ایجنٹ کی روانگی کی تصدیق کریں، این جی او چنیں اور کھانے کی تصویر اپلوڈ کریں۔",
       liveHeading: "لائیو ٹریکر اور ڈیلیوری تصویر",
-      liveDesc: "ایجنٹ، پک اپ کی حالت، این جی او اور کھانے کی تصویر براہِ راست دیکھیں۔",
+      liveDesc: "10 منٹ کاؤنٹ ڈاؤن، ایجنٹ، این جی او اور کھانے کی تصویر براہِ راست دیکھیں۔",
       chatHeader: "🤖 آہار مددگار بوٹ",
       chatToggle: "💬 مدد لیں (Bot)",
       chatPlaceholder: "اپنا سوال لکھیں...",
@@ -714,7 +771,7 @@
       botTime: "تیار شدہ کھانا محفوظ رکھنے کے لیے 3 سے 4 گھنٹوں کے اندر پک اپ ہو جانا بہتر ہے۔",
       botNgo: "بچا ہوا کھانا قریبی این جی اوز اور شیلٹرز تک لوکیشن کے ساتھ پہنچایا جاتا ہے۔",
       botGps: "ٹیب 1 میں 'میری موجودہ GPS لوکیشن حاصل کریں' دبائیں اور براؤزر میں لوکیشن کی اجازت دیں۔",
-      botTeam: "ریسکیو ٹیم ٹیب 2 سے ایجنٹ کی تصدیق کرتی ہے، این جی او لکھتی ہے اور کھانے کی تصویر اپلوڈ کرتی ہے۔",
+      botTeam: "ریسکیو ٹیم ٹیب 2 سے ایجنٹ کی تصدیق کرتی ہے، این جی او چنتی ہے اور کھانے کی تصویر اپلوڈ کرتی ہے۔",
       botDefault: "آپ کے تعاون کا شکریہ! ٹیب 1 سے درخواست بھیجیں یا WhatsApp سے لوکیشن شیئر کریں۔",
       lblFood: "کھانا",
       lblPrepared: "تیار کرنے کا وقت",
@@ -727,6 +784,9 @@
       lblStatus: "حالت",
       btnConfirm: "✅ ریسکیو ایجنٹ روانہ ہو چکے ہیں",
       btnNgoGps: "📍 این جی او GPS لیں",
+      lblQuickNgo: "🏢 فوری این جی او منتخب کریں:",
+      lblCustomNgo: "یا این جی او / شیلٹر کا نام لکھیں:",
+      btnSaveNgo: "💾 منتخب این جی او محفوظ کریں",
       lblUploadPhoto: "📸 پک اپ مکمل — کھانے کی تصویر اپلوڈ کریں:",
       proofHeading: "✅ پک اپ اور کھانے کی تصویر:",
       waitingPhoto: "پک اپ کے بعد ریسکیو ٹیم کھانے کی تصویر شامل کرے گی...",
@@ -738,15 +798,55 @@
       promptNgo: "این جی او / شیلٹر کا نام درج کریں:",
       promptNgoLoc: "این جی او کی لوکیشن / Google Maps لنک درج کریں:",
       thanksTitle: "🙏 آپ کے عطیہ کھانے کے لیے بے حد شکریہ!",
-      thanksBody: "آپ کی درخواست لائیو ہو گئی ہے۔ ہمارا ریسکیو ایجنٹ جلد (تقریباً 5–10 منٹ میں) پہنچ کر کھانا لے جائے گا اور تصویر و این جی او اپڈیٹ دے گا۔",
+      thanksBody: "آپ کی درخواست 10 منٹ ریسکیو ہدف کے ساتھ لائیو ہو گئی ہے۔ ہمارا ریسکیو ایجنٹ جلد پہنچ کر کھانا لے جائے گا اور تصویر و این جی او اپڈیٹ دے گا۔",
       step1: "1. درخواست بھیجی گئی",
       step2: "2. ایجنٹ پک اپ",
       step3: "3. تصویر اور این جی او",
-      viewLiveBtn: "👀 لائیو صورتحال دیکھیں"
+      viewLiveBtn: "👀 لائیو صورتحال دیکھیں",
+      deliveredTimer: "✅ این جی او کو پہنچا دیا گیا",
+      arrivingSoon: "⚡ ~10 منٹ میں ریسکیو"
     }
   };
 
   let currentLang = "en";
+  let donorCountdownSeconds = RESCUE_WINDOW_SECONDS;
+  let donorCountdownInterval = null;
+
+  function formatCountdown(totalSeconds) {
+    const safeSec = Math.max(0, Number(totalSeconds) || 0);
+    const mins = Math.floor(safeSec / 60);
+    const secs = safeSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function startDonorCountdown() {
+    donorCountdownSeconds = RESCUE_WINDOW_SECONDS;
+    const clockEl = document.getElementById("liveDispatchClock");
+    if (clockEl) {
+      clockEl.textContent = `⏱️ ${formatCountdown(donorCountdownSeconds)}`;
+    }
+    if (donorCountdownInterval) {
+      clearInterval(donorCountdownInterval);
+    }
+    donorCountdownInterval = setInterval(function() {
+      if (donorCountdownSeconds > 0) {
+        donorCountdownSeconds -= 1;
+      }
+      if (clockEl) {
+        clockEl.textContent = donorCountdownSeconds > 0
+          ? `⏱️ ${formatCountdown(donorCountdownSeconds)}`
+          : "⚡ 00:00";
+      }
+    }, 1000);
+  }
+
+  function getRemainingSecondsForDoc(createdAt) {
+    if (!createdAt || typeof createdAt.toMillis !== "function") {
+      return RESCUE_WINDOW_SECONDS;
+    }
+    const elapsedSeconds = Math.floor((Date.now() - createdAt.toMillis()) / 1000);
+    return Math.max(0, RESCUE_WINDOW_SECONDS - elapsedSeconds);
+  }
 
   function pickTimeWindow(val, btnEl) {
     document.getElementById("cookedTime").value = val;
@@ -772,7 +872,6 @@
 
     document.getElementById("donorHeading").textContent = t.donorHeading;
     document.getElementById("etaText").textContent = t.etaText;
-    document.getElementById("etaBadge").textContent = t.etaBadge;
     document.getElementById("lblDonorName").textContent = t.lblDonorName;
     document.getElementById("lblPhone").textContent = t.lblPhone;
     document.getElementById("lblFoodDetails").textContent = t.lblFoodDetails;
@@ -917,6 +1016,7 @@
     }
   }
 
+  startDonorCountdown();
   setLanguage("en");
 </script>
 
@@ -980,6 +1080,7 @@
         createdAt: serverTimestamp()
       });
 
+      startDonorCountdown();
       showDonorThankYou(donorName, foodDetails);
       document.getElementById('donorName').value = "";
       document.getElementById('phone').value = "";
@@ -1004,6 +1105,35 @@
       });
     } catch (e) {
       alert("Failed to confirm pickup: " + e.message);
+    }
+  };
+
+  window.selectQuickNgo = function(id, ngoName, chipEl) {
+    const input = document.getElementById(`ngo-input-${id}`);
+    if (input) {
+      input.value = ngoName;
+    }
+    const parent = chipEl ? chipEl.parentElement : null;
+    if (parent) {
+      parent.querySelectorAll(".ngo-chip").forEach(function(c) { c.classList.remove("active"); });
+      chipEl.classList.add("active");
+    }
+  };
+
+  window.saveSelectedNgo = async function(id) {
+    const input = document.getElementById(`ngo-input-${id}`);
+    const ngoName = input ? input.value.trim() : "";
+    if (!ngoName) {
+      alert("Please pick or enter an NGO name first.");
+      return;
+    }
+    try {
+      await updateDoc(doc(db, "food_requests", id), {
+        ngoName
+      });
+      alert(`🏢 Saved NGO: ${ngoName}`);
+    } catch (e) {
+      alert("Failed to save NGO: " + e.message);
     }
   };
 
@@ -1033,10 +1163,13 @@
     const file = input.files && input.files[0];
     if (!file) return;
 
-    const ngo = prompt(t.promptNgo);
+    const existing = latestDocs.find(function(item) { return item.id === id; });
+    const ngoInput = document.getElementById(`ngo-input-${id}`);
+    const typedNgo = ngoInput ? ngoInput.value.trim() : "";
+    const currentNgo = typedNgo || (existing && existing.data ? existing.data.ngoName : "");
+    const ngo = currentNgo || prompt(t.promptNgo);
     if (!ngo) return;
 
-    const existing = latestDocs.find(function(item) { return item.id === id; });
     const currentNgoLoc = existing && existing.data ? existing.data.ngoLocation : "";
     const ngoLoc = prompt(t.promptNgoLoc, currentNgoLoc || "") || currentNgoLoc || "";
 
@@ -1077,6 +1210,17 @@
       : escapeHtml(locValue);
   }
 
+  function renderTimerBadge(safeStatus, createdAt, t) {
+    if (safeStatus === "Delivered") {
+      return `<span class="timer-pill done">${escapeHtml(t.deliveredTimer)}</span>`;
+    }
+    const remaining = getRemainingSecondsForDoc(createdAt);
+    if (remaining > 0) {
+      return `<span class="timer-pill" data-created-ms="${createdAt && typeof createdAt.toMillis === 'function' ? createdAt.toMillis() : ''}">⏱️ ${formatCountdown(remaining)}</span>`;
+    }
+    return `<span class="timer-pill">${escapeHtml(t.arrivingSoon)}</span>`;
+  }
+
   function renderRequests(docsList) {
     const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
     const teamList = document.getElementById('teamList');
@@ -1098,15 +1242,25 @@
       const safeTime = escapeHtml(data.cookedTime || t.notProvided);
       const safeAgent = escapeHtml(data.agentName || t.unassigned);
       const safeNGO = escapeHtml(data.ngoName || t.pendingNgo);
+      const rawNGOValue = escapeHtml(data.ngoName || "");
       const safeStatus = ["Pending", "Confirmed", "Delivered"].includes(data.status) ? data.status : "Pending";
       const safePhoto = data.photoUrl && data.photoUrl.startsWith("data:image/") ? data.photoUrl : "";
 
       const pickupMapLink = formatLocation(data.location, t);
       const ngoMapLink = formatLocation(data.ngoLocation, t);
+      const timerBadgeHtml = renderTimerBadge(safeStatus, data.createdAt, t);
+
+      const quickNgoButtonsHtml = QUICK_NGOS.map(function(ngoOption) {
+        const isActive = data.ngoName === ngoOption ? "active" : "";
+        return `<button type="button" class="ngo-chip ${isActive}" onclick="selectQuickNgo('${id}', '${escapeHtml(ngoOption)}', this)">${escapeHtml(ngoOption)}</button>`;
+      }).join("");
 
       teamList.innerHTML += `
         <div class="card">
-          <span class="badge ${safeStatus}">${safeStatus}</span>
+          <div class="card-top-row">
+            <span class="badge ${safeStatus}">${safeStatus}</span>
+            ${timerBadgeHtml}
+          </div>
           <h3>${safeName}</h3>
           <p><strong>${t.lblFood}:</strong> ${safeFood}</p>
           <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
@@ -1115,6 +1269,13 @@
           <p><strong>${t.lblNgo}:</strong> ${safeNGO}</p>
           <p><strong>${t.lblNgoLocation}:</strong> ${ngoMapLink}</p>
           ${safeStatus === "Pending" ? `<button type="button" class="btn btn-confirm" onclick="confirmPickup('${id}')">${t.btnConfirm}</button>` : ""}
+          <div class="ngo-panel">
+            <label style="margin-top:0;">${t.lblQuickNgo}</label>
+            <div class="chip-row">${quickNgoButtonsHtml}</div>
+            <label for="ngo-input-${id}">${t.lblCustomNgo}</label>
+            <input type="text" id="ngo-input-${id}" value="${rawNGOValue}" placeholder="e.g., Robin Hood Army" />
+            <button type="button" class="btn btn-confirm" style="margin-top:8px;" onclick="saveSelectedNgo('${id}')">${t.btnSaveNgo}</button>
+          </div>
           <button type="button" class="btn btn-location" onclick="captureNgoGPS('${id}')">${t.btnNgoGps}</button>
           <label for="file-${id}" style="margin-top:10px;">${t.lblUploadPhoto}</label>
           <input type="file" id="file-${id}" accept="image/*" capture="environment" onchange="uploadProof('${id}', this)" />
@@ -1124,7 +1285,10 @@
 
       donorFeed.innerHTML += `
         <div class="card">
-          <p><strong>${t.lblStatus}:</strong> <span class="badge ${safeStatus}">${safeStatus}</span></p>
+          <div class="card-top-row">
+            <span><strong>${t.lblStatus}:</strong> <span class="badge ${safeStatus}">${safeStatus}</span></span>
+            ${timerBadgeHtml}
+          </div>
           <h3>${safeName}</h3>
           <p><strong>${t.lblDonatedFood}:</strong> ${safeFood}</p>
           <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
@@ -1138,6 +1302,16 @@
       `;
     });
   }
+
+  setInterval(function() {
+    document.querySelectorAll(".timer-pill[data-created-ms]").forEach(function(el) {
+      const createdMs = Number(el.getAttribute("data-created-ms"));
+      if (!createdMs) return;
+      const elapsedSec = Math.floor((Date.now() - createdMs) / 1000);
+      const remSec = Math.max(0, RESCUE_WINDOW_SECONDS - elapsedSec);
+      el.textContent = remSec > 0 ? `⏱️ ${formatCountdown(remSec)}` : "⚡ 00:00";
+    });
+  }, 1000);
 
   window.rerenderSnapshots = function() {
     renderRequests(latestDocs);
