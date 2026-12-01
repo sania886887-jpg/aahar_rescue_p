@@ -6,59 +6,67 @@
   <title>Aahaar-Rescue | Donor & Requester Portal</title>
   <style>
     :root {
-      --primary-dark: #14532d;
-      --primary: #00a859;
-      --accent: #ff5200;
-      --accent-hover: #e04600;
-      --bg-soft: #f4f7f5;
-      --card-bg: #ffffff;
-      --text-main: #1c1c1c;
-      --text-muted: #5c6270;
-      --border-soft: #e5e7eb;
+      --forest: #14532d;
+      --emerald: #059669;
+      --saffron: #ea580c;
+      --saffron-dark: #c2410c;
+      --sky: #0284c7;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(180deg, #eefaf3 0%, #f4f6f8 45%, #eefaf3 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
       margin: 0;
       padding: 0;
-      color: var(--text-main);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(234, 88, 12, 0.10), transparent 40%),
+        radial-gradient(circle at top left, rgba(5, 150, 105, 0.14), transparent 45%),
+        #f3f6f4;
       min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, #1c1c1c 0%, #14532d 65%, #00a859 100%);
-      color: white;
-      padding: 22px 16px 28px;
+      background: linear-gradient(135deg, #0f291e 0%, #14532d 55%, #047857 100%);
+      color: #ffffff;
+      padding: 22px 16px 30px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
-      border-bottom: 4px solid var(--accent);
+      border-bottom: 4px solid #f59e0b;
+      box-shadow: 0 8px 24px rgba(15, 41, 30, 0.18);
     }
 
-    .header-badge {
+    .top-tag {
       display: inline-block;
-      background: rgba(255, 82, 0, 0.22);
-      border: 1px solid rgba(255, 180, 120, 0.45);
-      color: #ffedd5;
-      font-size: 0.78rem;
-      font-weight: 700;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.45);
       padding: 4px 12px;
       border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
     header h1 {
       margin: 0;
       font-size: 1.65rem;
+      letter-spacing: -0.2px;
     }
 
     header p {
       margin: 6px 0 0;
       font-size: 0.92rem;
-      color: #dcfce7;
+      color: #d1fae5;
     }
 
-    .lang-bar {
+    .lang-pill {
       margin-top: 12px;
       display: inline-flex;
       align-items: center;
@@ -66,92 +74,81 @@
       background: rgba(255, 255, 255, 0.14);
       padding: 6px 12px;
       border-radius: 999px;
-      flex-wrap: wrap;
-      justify-content: center;
     }
 
-    .lang-bar label {
-      display: inline;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.85rem;
+    .lang-pill label {
       margin: 0;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
-    .lang-bar select {
+    .lang-pill select {
       width: auto;
-      padding: 5px 10px;
+      margin: 0;
+      padding: 5px 11px;
       border-radius: 999px;
-      color: #14532d;
-      background: #ffffff;
       border: none;
+      background: #ffffff;
+      color: var(--forest);
       font-weight: 700;
       cursor: pointer;
-      margin: 0;
     }
 
-    .tabs {
+    .switcher {
       display: flex;
       max-width: 720px;
-      margin: -14px auto 0;
-      background: #ffffff;
-      border-radius: 14px;
+      margin: -15px auto 0;
       padding: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
       gap: 8px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
       position: relative;
       z-index: 2;
     }
 
-    .tab-btn {
+    .switch-btn {
       flex: 1;
       padding: 12px 10px;
       border: none;
+      border-radius: 12px;
       background: transparent;
-      color: #1c1c1c;
+      color: var(--ink);
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
-      border-radius: 10px;
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, #00a859, #15803d);
+    .switch-btn.active {
+      background: linear-gradient(135deg, var(--emerald), var(--forest));
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 168, 89, 0.3);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
 
-    .container {
+    .wrap {
       max-width: 720px;
-      margin: 20px auto 90px auto;
+      margin: 22px auto 96px;
       padding: 0 15px;
     }
 
-    .card {
-      background: var(--card-bg);
-      padding: 22px;
-      border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-      margin-bottom: 18px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .requester-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fafffc 100%);
-      padding: 22px;
+    .panel {
+      background: var(--surface);
       border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
-      margin-bottom: 20px;
-      border: 1px solid #d1fae5;
+      padding: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+      margin-bottom: 18px;
     }
 
-    .card h2, .card h3, .requester-card h3 {
-      margin-top: 0;
-      color: #1c1c1c;
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--forest);
     }
 
-    .eta-banner {
+    .countdown-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -166,117 +163,22 @@
       margin-bottom: 14px;
     }
 
-    .eta-pill {
-      background: var(--accent);
-      color: #fff;
+    .clock-chip {
+      background: var(--saffron);
+      color: #ffffff;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      color: #c2410c;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-pill.done {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #166534;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-      margin-bottom: 10px;
-    }
-
-    .time-chip, .ngo-chip {
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1.5px solid #d1d5db;
-      background: #f9fafb;
-      color: #1f2937;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .time-chip.active, .ngo-chip.active {
-      background: #e6f8f0;
-      border-color: var(--primary);
-      color: #065f46;
-    }
-
-    .action-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .inline-assign {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .inline-assign input {
-      flex: 1;
-      min-width: 180px;
-      margin-bottom: 0;
-    }
-
-    .inline-assign .btn {
-      width: auto;
-      margin-top: 0;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px 14px;
-      margin: 10px 0;
-      font-size: 0.92rem;
-    }
-
-    .meta-grid p {
-      margin: 4px 0;
-    }
-
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
     }
 
     label {
       display: block;
-      font-weight: 600;
       margin: 12px 0 5px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: #1f2937;
     }
 
@@ -285,168 +187,255 @@
       padding: 10px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      box-sizing: border-box;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-      background: #fafafa;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 0.94rem;
+      background: #f9fafb;
     }
 
     input:focus, textarea:focus, select:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--emerald);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.15);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .slot-row, .ngo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .pill-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #1f2937;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #d1fae5;
+      border-color: var(--emerald);
+      color: #065f46;
     }
 
     .btn {
-      display: inline-block;
+      display: block;
       width: 100%;
       padding: 12px 14px;
       margin-top: 12px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.98rem;
+      border-radius: 11px;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
-      box-sizing: border-box;
-      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.99);
+    .btn-send {
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      color: white;
-      box-shadow: 0 4px 12px rgba(255, 82, 0, 0.25);
+    .btn-gps {
+      background: var(--sky);
+      color: #ffffff;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      margin-top: 6px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-whatsapp {
-      background: #00a859;
-      color: white;
+    .btn-wa {
+      background: var(--emerald);
+      color: #ffffff;
       margin-top: 8px;
     }
 
-    .btn-whatsapp:hover {
-      background: #15803d;
-    }
-
-    .btn-location {
-      background: #0284c7;
-      color: white;
-      margin-top: 6px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
-    }
-
-    .btn-location:hover {
-      background: #0369a1;
-    }
-
-    .btn-confirm {
-      background: linear-gradient(135deg, #00a859, #15803d);
-      color: white;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      margin-top: 10px;
-    }
-
-    .sweet-done-screen {
-      text-align: center;
-      padding: 40px 24px;
-      background: linear-gradient(180deg, #fffbeb 0%, #ecfdf5 55%, #ffffff 100%);
-      border: 2px solid #fbbf24;
-      border-radius: 20px;
-      box-shadow: 0 12px 32px rgba(20, 83, 45, 0.12);
-      color: #14532d;
-    }
-
-    .namaste-seal {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff5200, #f59e0b);
+    .btn-green {
+      background: linear-gradient(135deg, var(--emerald), var(--forest));
       color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-top: 0;
+      width: auto;
+    }
+
+    /* Warm Namaste Donor Completion Card */
+    .namaste-card {
+      text-align: center;
+      padding: 44px 24px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #fffbeb 0%, #ecfdf5 55%, #ffffff 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 14px 34px rgba(20, 83, 45, 0.14);
+    }
+
+    .namaste-emblem {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .namaste-kicker {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 14px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       margin-bottom: 12px;
-      letter-spacing: 0.4px;
     }
 
-    .sweet-done-screen h2 {
-      margin: 4px 0 12px;
-      color: #14532d;
+    .namaste-card h2 {
+      margin: 0 0 12px;
       font-size: 1.55rem;
+      color: var(--forest);
     }
 
-    .sweet-done-screen p {
-      margin: 8px auto;
-      max-width: 500px;
+    .namaste-card p {
+      margin: 0 auto;
+      max-width: 480px;
       font-size: 1.04rem;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #1f2937;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+    /* Attractive Requester Card */
+    .req-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 8px 22px rgba(20, 83, 45, 0.07);
     }
 
-    .Pending { background: #fff7ed; color: #c2410c; }
-    .Confirmed { background: #dbeafe; color: #1e40af; }
-    .Delivered { background: #dcfce7; color: #166534; }
+    .req-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
 
-    .proof-img {
+    .req-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: #111827;
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .Pending { background: #ffedd5; color: #c2410c; }
+    .Confirmed { background: #dbeafe; color: #1d4ed8; }
+    .Delivered { background: #dcfce7; color: #15803d; }
+
+    .timer-tag {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-list {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .info-list p {
+      margin: 5px 0;
+    }
+
+    .assign-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .assign-bar input {
+      flex: 1;
+      min-width: 170px;
+      margin: 0;
+      background: #ffffff;
+    }
+
+    .ngo-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .proof-photo {
       width: 100%;
-      max-height: 270px;
+      max-height: 260px;
       object-fit: cover;
       border-radius: 12px;
       margin-top: 10px;
-      border: 2px solid #00a859;
+      border: 2px solid var(--emerald);
     }
 
-    .hidden { display: none; }
+    .hidden {
+      display: none !important;
+    }
 
-    /* Floating Chat Bot Widget */
+    /* Chat Widget */
     #chatWidget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
     #chatToggleBtn {
-      background: linear-gradient(135deg, #ff5200, #ea580c);
-      color: white;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+      color: #ffffff;
       border: none;
       padding: 12px 18px;
       border-radius: 999px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
     }
     #chatBox {
       display: none;
-      width: 325px;
-      height: 410px;
-      background: white;
+      width: 320px;
+      height: 400px;
+      background: #ffffff;
       border-radius: 16px;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
       position: absolute;
       bottom: 54px;
       right: 0;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid #dcfce7;
+      border: 1px solid #d1fae5;
     }
     #chatHeader {
-      background: linear-gradient(135deg, #1c1c1c, #14532d);
-      color: white;
+      background: linear-gradient(135deg, #0f291e, var(--forest));
+      color: #ffffff;
       padding: 12px;
       font-weight: 700;
       text-align: center;
@@ -462,20 +451,20 @@
       background: #f9fafb;
     }
     .msg { padding: 9px 12px; border-radius: 12px; max-width: 82%; line-height: 1.35; }
-    .bot-msg { background: #dcfce7; color: #14532d; align-self: flex-start; }
-    .user-msg { background: #15803d; color: white; align-self: flex-end; }
-    #chatInputArea { display: flex; border-top: 1px solid #e5e7eb; background: #fff; }
-    #chatInput { border: none; padding: 10px; flex: 1; outline: none; border-radius: 0; margin: 0; background: #fff; }
-    #chatSendBtn { background: #00a859; color: white; border: none; padding: 0 16px; cursor: pointer; font-weight: 700; }
+    .bot-msg { background: #d1fae5; color: #064e3b; align-self: flex-start; }
+    .user-msg { background: var(--forest); color: #ffffff; align-self: flex-end; }
+    #chatInputArea { display: flex; border-top: 1px solid #e5e7eb; background: #ffffff; }
+    #chatInput { border: none; padding: 10px; flex: 1; outline: none; border-radius: 0; margin: 0; }
+    #chatSendBtn { background: var(--emerald); color: #ffffff; border: none; padding: 0 16px; cursor: pointer; font-weight: 700; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-badge" id="headerBadge">⚡ 10-Min Rescue • Donor & Requester Portal</div>
+<header id="portalHeader">
+  <div class="top-tag" id="headerBadge">⚡ 10-Min Rescue • Donor & Requester Portal</div>
   <h1 id="mainTitle">🍲 Aahaar-Rescue (Live Cloud Portal)</h1>
   <p id="mainSubtitle">Donor Interface & Requester Interface</p>
-  <div class="lang-bar">
+  <div class="lang-pill">
     <label for="langSelect" id="langLabel">Language / भाषा / భాష / اردو:</label>
     <select id="langSelect" onchange="setLanguage(this.value)">
       <option value="en">English</option>
@@ -486,59 +475,59 @@
   </div>
 </header>
 
-<div class="tabs">
-  <button type="button" id="tabBtnDonor" class="tab-btn active" onclick="showTab('donor', this)">1. Donor Interface</button>
-  <button type="button" id="tabBtnRequester" class="tab-btn" onclick="showTab('requester', this)">2. Requester Interface</button>
+<div class="switcher" id="modeSwitcher">
+  <button type="button" id="btnTabDonor" class="switch-btn active" onclick="showMode('donor', this)">1. Donor Interface</button>
+  <button type="button" id="btnTabRequester" class="switch-btn" onclick="showMode('requester', this)">2. Requester Interface</button>
 </div>
 
-<div class="container">
-  <!-- INTERFACE 1: DONOR -->
-  <div id="donor" class="tab-section">
-    <div id="donorFormCard" class="card">
-      <h2 id="donorHeading">Donor Interface — Share Surplus Food</h2>
+<div class="wrap">
+  <!-- 1. DONOR INTERFACE -->
+  <div id="donorView" class="mode-view">
+    <div id="donorFormPanel" class="panel">
+      <h2 id="donorTitle">Share Surplus Food</h2>
 
-      <div class="eta-banner">
-        <span id="etaText">Nearby rescue agents respond fast so fresh meals reach people in need.</span>
-        <span class="eta-pill" id="liveDispatchClock">⏱️ 10:00</span>
+      <div class="countdown-strip">
+        <span id="etaCopy">Fresh surplus food is routed quickly to nearby help.</span>
+        <span class="clock-chip" id="donorClock">⏱️ 10:00</span>
       </div>
 
       <label for="donorName" id="lblDonorName">Donor / Venue Name</label>
       <input type="text" id="donorName" placeholder="e.g., Royal Palace Hall" />
 
-      <label for="phone" id="lblPhone">Contact Number (kept private)</label>
+      <label for="phone" id="lblPhone">Contact Number (hidden on public cards)</label>
       <input type="tel" id="phone" placeholder="e.g., 9347886887" />
 
       <label for="foodDetails" id="lblFoodDetails">Food Details & Servings</label>
       <textarea id="foodDetails" rows="2" placeholder="e.g., Veg Biryani 20 kgs, Kheer 5 kgs"></textarea>
 
       <label for="cookedTime" id="lblCookedTime">When was food cooked?</label>
-      <div class="chip-row" id="timeChips">
-        <button type="button" class="time-chip" data-val="Morning" onclick="pickTimeWindow('Morning', this)">🌅 Morning</button>
-        <button type="button" class="time-chip active" data-val="Afternoon" onclick="pickTimeWindow('Afternoon', this)">☀️ Afternoon</button>
-        <button type="button" class="time-chip" data-val="Evening" onclick="pickTimeWindow('Evening', this)">🌇 Evening</button>
-        <button type="button" class="time-chip" data-val="Late Night" onclick="pickTimeWindow('Late Night', this)">🌙 Late Night</button>
+      <div class="slot-row" id="timeSlots">
+        <button type="button" class="pill-btn" data-val="Morning" onclick="pickSlot('Morning', this)">🌅 Morning</button>
+        <button type="button" class="pill-btn active" data-val="Afternoon" onclick="pickSlot('Afternoon', this)">☀️ Afternoon</button>
+        <button type="button" class="pill-btn" data-val="Evening" onclick="pickSlot('Evening', this)">🌇 Evening</button>
+        <button type="button" class="pill-btn" data-val="Late Night" onclick="pickSlot('Late Night', this)">🌙 Late Night</button>
       </div>
       <input type="text" id="cookedTime" value="Afternoon" placeholder="Morning, Afternoon, Evening, or Late Night" />
 
       <label for="location" id="lblLocation">Pickup Location (GPS or Google Maps Link)</label>
       <input type="text" id="location" placeholder="Click button below or paste location" />
-      <button type="button" id="gpsBtn" class="btn btn-location" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
+      <button type="button" id="gpsBtn" class="btn btn-gps" onclick="getGPS()">📍 Auto-Detect My Current GPS Location</button>
 
-      <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitRequest()">🚀 Send Rescue Request</button>
-      <a id="waLink" href="https://wa.me/?text=Hello%20Aahaar-Rescue%20Team!" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">💬 Also Send Location via WhatsApp</a>
+      <button type="button" id="sendBtn" class="btn btn-send" onclick="submitRequest()">🚀 Send Rescue Request</button>
+      <a id="waLink" href="https://wa.me/?text=Hello%20Aahaar-Rescue%20Team!" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 Also Send Location via WhatsApp</a>
     </div>
 
-    <!-- Warm Namaste thank-you screen that ends the donor flow -->
-    <div id="donorSweetDone" class="sweet-done-screen hidden"></div>
+    <!-- Stops here for the donor with a warm Namaste greeting -->
+    <div id="donorNamasteScreen" class="namaste-card hidden"></div>
   </div>
 
-  <!-- INTERFACE 2: REQUESTER / RESCUE TEAM -->
-  <div id="requester" class="tab-section hidden">
-    <div class="card">
-      <h2 id="requesterHeading">Requester Interface — Food Rescue & Pickup</h2>
-      <p id="requesterDesc" style="font-size:0.92rem;color:#4b5563;margin-bottom:0;">Enter the agent name directly to confirm pickup, pick an NGO, capture NGO location, and upload the food pickup photo.</p>
+  <!-- 2. REQUESTER INTERFACE -->
+  <div id="requesterView" class="mode-view hidden">
+    <div class="panel">
+      <h2 id="reqTitle">Requester Console</h2>
+      <p id="reqSubtitle" style="margin:0;color:var(--muted);font-size:0.92rem;">Type an agent name directly and confirm, choose an NGO or capture NGO location, and upload the food pickup photo.</p>
     </div>
-    <div id="requesterList">Loading live cloud requests...</div>
+    <div id="requesterCards">Loading live cloud requests...</div>
   </div>
 </div>
 
@@ -558,36 +547,36 @@
 </div>
 
 <script>
-  const RESCUE_WINDOW_SECONDS = 10 * 60;
-  const QUICK_NGOS = [
+  const RESCUE_SECONDS = 10 * 60;
+  const NGO_CHOICES = [
     "Robin Hood Army",
     "Akshaya Patra",
     "Local Shelter Home",
     "Children's Orphanage"
   ];
 
-  const TRANSLATIONS = {
+  const I18N = {
     en: {
       dir: "ltr",
-      headerBadge: "⚡ 10-Min Rescue • Donor & Requester Portal",
+      badge: "⚡ 10-Min Rescue • Donor & Requester Portal",
       title: "🍲 Aahaar-Rescue (Live Cloud Portal)",
       subtitle: "Donor Interface & Requester Interface",
       langLabel: "Language / भाषा / భాష / اردو:",
       tabDonor: "1. Donor Interface",
       tabRequester: "2. Requester Interface",
-      donorHeading: "Donor Interface — Share Surplus Food",
-      etaText: "Nearby rescue agents respond fast so fresh meals reach people in need.",
+      donorTitle: "Share Surplus Food",
+      etaCopy: "Fresh surplus food is routed quickly to nearby help.",
       lblDonorName: "Donor / Venue Name",
-      lblPhone: "Contact Number (kept private)",
+      lblPhone: "Contact Number (hidden on public cards)",
       lblFoodDetails: "Food Details & Servings",
       lblCookedTime: "When was food cooked?",
       lblLocation: "Pickup Location (GPS or Google Maps Link)",
       gpsBtn: "📍 Auto-Detect My Current GPS Location",
-      submitBtn: "🚀 Send Rescue Request",
+      sendBtn: "🚀 Send Rescue Request",
       sendingBtn: "✨ Sending...",
       waBtn: "💬 Also Send Location via WhatsApp",
-      requesterHeading: "Requester Interface — Food Rescue & Pickup",
-      requesterDesc: "Enter the agent name directly to confirm pickup, pick an NGO, capture NGO location, and upload the food pickup photo.",
+      reqTitle: "Requester Console",
+      reqSubtitle: "Type an agent name directly and confirm, choose an NGO or capture NGO location, and upload the food pickup photo.",
       chatHeader: "🤖 Aahaar AI Assistant",
       chatToggle: "💬 Ask Aahaar Bot",
       chatPlaceholder: "Type a message...",
@@ -596,56 +585,51 @@
       botTime: "Freshly cooked event food should ideally be picked up within 3–4 hours of preparation to ensure quality and safety.",
       botNgo: "Surplus food is delivered directly to nearby verified shelters, orphanages, and NGOs with location tracking.",
       botGps: "Click 'Auto-Detect My Current GPS Location' in the Donor Interface, and allow location permission when your browser asks.",
-      botTeam: "Use the Requester Interface to type an agent name, confirm pickup, choose an NGO, and upload the food photo.",
+      botTeam: "In the Requester Interface, type an agent name and click Confirm, pick an NGO, and upload the food pickup photo.",
       botDefault: "Thank you for your kindness! Submit a food request in the Donor Interface or share your location via WhatsApp.",
       lblFood: "Food",
-      lblPrepared: "Cooked Time",
-      lblLocationCard: "Pickup Location",
+      lblCooked: "Cooked Time",
+      lblPickupLoc: "Pickup Location",
       lblAgent: "Confirmed Agent",
       lblNgo: "NGO",
-      lblNgoLocation: "NGO Location",
-      lblAgentInput: "👤 Enter Rescue Agent Name & Confirm:",
-      agentPlaceholder: "Type agent name here...",
+      lblNgoLoc: "NGO Location",
+      lblAgentBox: "👤 Agent Name",
+      agentPh: "Enter rescue agent name...",
       btnConfirmAgent: "✅ Confirm Agent",
-      btnNgoGps: "📍 Detect NGO GPS",
-      lblQuickNgo: "🏢 Quick-Select NGO:",
-      lblCustomNgo: "Or type NGO name:",
+      lblQuickNgo: "🏢 Quick NGO Pick",
+      customNgoPh: "Or enter NGO name...",
       btnSaveNgo: "💾 Save NGO",
-      lblUploadPhoto: "📸 Pickup Done — Upload Food Photo:",
-      proofHeading: "✅ Food Pickup Photo:",
-      openMaps: "📍 Open Google Maps",
-      notProvided: "Not provided",
-      unassigned: "Not confirmed yet",
-      pendingNgo: "Not selected yet",
-      promptNgo: "Enter Destination NGO / Shelter Name:",
-      promptNgoLoc: "Enter Destination NGO Geolocation (Google Maps link or address):",
-      namasteBadge: "🙏 NAMASTE • WITH GRATITUDE",
-      sweetHeading: "Namaste! Thank you so much for doing this great job.",
-      sweetMessage: "A warm namaste to your kind heart for turning surplus food into nourishment and hope. Because of you, someone will be fed with care today.",
-      deliveredTimer: "✅ Delivered to NGO",
-      arrivingSoon: "⚡ ~10 min rescue"
+      btnNgoGps: "📍 Detect NGO GPS",
+      lblPhoto: "📸 Upload Food Pickup Photo:",
+      proofLabel: "✅ Food Pickup Photo:",
+      openMap: "📍 Open Google Maps",
+      none: "Not set",
+      namasteKicker: "NAMASTE • WARM GREETINGS",
+      namasteTitle: "Namaste! Thank you so much for doing this great job.",
+      namasteBody: "A warm namaste to your kind heart. Thank you for stepping up to share food and bring care and warmth to someone today.",
+      deliveredLabel: "✅ Delivered to NGO"
     },
     hi: {
       dir: "ltr",
-      headerBadge: "⚡ 10-मिनट रेस्क्यू • दाता और रिक्वेस्टर पोर्टल",
+      badge: "⚡ 10-मिनट रेस्क्यू • दाता और रिक्वेस्टर पोर्टल",
       title: "🍲 आहार-रेस्क्यू (लाइव फूड रेस्क्यू पोर्टल)",
       subtitle: "दाता इंटरफ़ेस और रिक्वेस्टर इंटरफ़ेस",
       langLabel: "भाषा / Language / భాష / اردو:",
       tabDonor: "1. दाता इंटरफ़ेस",
       tabRequester: "2. रिक्वेस्टर इंटरफ़ेस",
-      donorHeading: "दाता इंटरफ़ेस — बचा हुआ भोजन साझा करें",
-      etaText: "नज़दीकी रेस्क्यू एजेंट जल्द पहुँचकर सुरक्षित भोजन ज़रूरतमंदों तक पहुँचाते हैं।",
+      donorTitle: "बचा हुआ भोजन साझा करें",
+      etaCopy: "बचा हुआ ताज़ा भोजन ज़रूरतमंदों तक पहुँचाने की तेज़ व्यवस्था।",
       lblDonorName: "दाता / कार्यक्रम स्थल का नाम",
-      lblPhone: "मोबाइल नंबर (गोपनीय रखा जाता है)",
+      lblPhone: "मोबाइल नंबर (सार्वजनिक कार्ड पर सुरक्षित)",
       lblFoodDetails: "खाने का विवरण और मात्रा",
       lblCookedTime: "खाना कब बनाया गया था?",
       lblLocation: "पिकअप लोकेशन (GPS या Google Maps लिंक)",
       gpsBtn: "📍 मेरी वर्तमान GPS लोकेशन लें",
-      submitBtn: "🚀 रेस्क्यू अनुरोध भेजें",
+      sendBtn: "🚀 रेस्क्यू अनुरोध भेजें",
       sendingBtn: "✨ भेजा जा रहा है...",
       waBtn: "💬 WhatsApp पर लोकेशन भेजें",
-      requesterHeading: "रिक्वेस्टर इंटरफ़ेस — फूड रेस्क्यू और पिकअप",
-      requesterDesc: "एजेंट का नाम सीधे लिखकर पुष्टि करें, एनजीओ चुनें, एनजीओ लोकेशन लें और खाने की फोटो अपलोड करें।",
+      reqTitle: "रिक्वेस्टर कंसोल",
+      reqSubtitle: "एजेंट का नाम सीधे लिखकर पुष्टि करें, एनजीओ चुनें या एनजीओ लोकेशन लें और खाने की फोटो अपलोड करें।",
       chatHeader: "🤖 आहार सहायता बॉट",
       chatToggle: "💬 मदद लें (Bot)",
       chatPlaceholder: "अपना सवाल लिखें...",
@@ -654,56 +638,51 @@
       botTime: "बनाया गया खाना सुरक्षित रखने के लिए 3–4 घंटे के भीतर पिकअप हो जाना बेहतर रहता है।",
       botNgo: "बचा हुआ खाना पास के एनजीओ, शेल्टर और अनाथालयों तक लोकेशन सहित पहुँचाया जाता है।",
       botGps: "दाता इंटरफ़ेस में 'मेरी वर्तमान GPS लोकेशन लें' दबाएं और ब्राउज़र में लोकेशन की अनुमति दें।",
-      botTeam: "रिक्वेस्टर इंटरफ़ेस से एजेंट का नाम लिखकर पुष्टि करें, एनजीओ चुनें और खाने की फोटो अपलोड करें।",
+      botTeam: "रिक्वेस्टर इंटरफ़ेस में एजेंट का नाम लिखकर पुष्टि करें, एनजीओ चुनें और खाने की फोटो अपलोड करें।",
       botDefault: "आपके सहयोग के लिए धन्यवाद! दाता इंटरफ़ेस से अनुरोध भेजें या WhatsApp से लोकेशन साझा करें।",
       lblFood: "खाना",
-      lblPrepared: "बनाने का समय",
-      lblLocationCard: "पिकअप लोकेशन",
+      lblCooked: "बनाने का समय",
+      lblPickupLoc: "पिकअप लोकेशन",
       lblAgent: "पुष्ट एजेंट",
       lblNgo: "एनजीओ",
-      lblNgoLocation: "एनजीओ लोकेशन",
-      lblAgentInput: "👤 रेस्क्यू एजेंट का नाम लिखें और पुष्टि करें:",
-      agentPlaceholder: "एजेंट का नाम लिखें...",
+      lblNgoLoc: "एनजीओ लोकेशन",
+      lblAgentBox: "👤 एजेंट का नाम",
+      agentPh: "रेस्क्यू एजेंट का नाम लिखें...",
       btnConfirmAgent: "✅ एजेंट की पुष्टि करें",
-      btnNgoGps: "📍 एनजीओ GPS लें",
-      lblQuickNgo: "🏢 झटपट एनजीओ चुनें:",
-      lblCustomNgo: "या एनजीओ का नाम लिखें:",
+      lblQuickNgo: "🏢 झटपट एनजीओ चुनें",
+      customNgoPh: "या एनजीओ का नाम लिखें...",
       btnSaveNgo: "💾 एनजीओ सेव करें",
-      lblUploadPhoto: "📸 पिकअप हो गया — खाने की फोटो अपलोड करें:",
-      proofHeading: "✅ खाने की पिकअप फोटो:",
-      openMaps: "📍 Google Maps खोलें",
-      notProvided: "उपलब्ध नहीं",
-      unassigned: "पुष्टि बाकी है",
-      pendingNgo: "चुनना बाकी है",
-      promptNgo: "एनजीओ / शेल्टर का नाम दर्ज करें:",
-      promptNgoLoc: "एनजीओ की लोकेशन / Google Maps लिंक दर्ज करें:",
-      namasteBadge: "🙏 नमस्ते • हृदय से आभार",
-      sweetHeading: "नमस्ते! यह इतना अच्छा और नेक काम करने के लिए बहुत-बहुत धन्यवाद।",
-      sweetMessage: "आपके स्नेह और सेवा भाव को सादर नमस्ते। आपके इस नेक कदम से आज किसी ज़रूरतमंद को प्रेम से भोजन मिलेगा।",
-      deliveredTimer: "✅ एनजीओ को पहुँचाया गया",
-      arrivingSoon: "⚡ ~10 मिनट रेस्क्यू"
+      btnNgoGps: "📍 एनजीओ GPS लें",
+      lblPhoto: "📸 खाने की पिकअप फोटो अपलोड करें:",
+      proofLabel: "✅ खाने की पिकअप फोटो:",
+      openMap: "📍 Google Maps खोलें",
+      none: "तय नहीं",
+      namasteKicker: "नमस्ते • हार्दिक अभिनंदन",
+      namasteTitle: "नमस्ते! यह इतना अच्छा और नेक काम करने के लिए बहुत-बहुत धन्यवाद।",
+      namasteBody: "आपके दयालु और सेवाभावी मन को सादर नमस्ते। भोजन साझा करके आज आपने किसी के जीवन में अपनापन और सहारा दिया है।",
+      deliveredLabel: "✅ एनजीओ को पहुँचाया गया"
     },
     te: {
       dir: "ltr",
-      headerBadge: "⚡ 10-నిమిషాల రెస్క్యూ • దాత & రిక్వెస్టర్ పోర్టల్",
+      badge: "⚡ 10-నిమిషాల రెస్క్యూ • దాత & రిక్వెస్టర్ పోర్టల్",
       title: "🍲 ఆహార్-రెస్క్యూ (లైవ్ ఫుడ్ రెస్క్యూ పోర్టల్)",
       subtitle: "దాత ఇంటర్‌ఫేస్ & రిక్వెస్టర్ ఇంటర్‌ఫేస్",
       langLabel: "భాష / Language / భాష / اردو:",
       tabDonor: "1. దాత ఇంటర్‌ఫేస్",
       tabRequester: "2. రిక్వెస్టర్ ఇంటర్‌ఫేస్",
-      donorHeading: "దాత ఇంటర్‌ఫేస్ — మిగిలిన ఆహారం పంచండి",
-      etaText: "సమీప రెస్క్యూ ఏజెంట్లు వేగంగా స్పందించి ఆహారాన్ని అవసరమైన వారికి చేరుస్తారు.",
+      donorTitle: "మిగిలిన ఆహారం పంచండి",
+      etaCopy: "మిగిలిన ఆహారాన్ని వేగంగా అవసరమైన వారికి చేర్చే వ్యవస్థ.",
       lblDonorName: "దాత / ఫంక్షన్ హాల్ పేరు",
       lblPhone: "ఫోన్ నంబర్ (గోప్యంగా ఉంచబడుతుంది)",
       lblFoodDetails: "ఆహార వివరాలు & పరిమాణం",
       lblCookedTime: "వంట ఎప్పుడు చేశారు?",
       lblLocation: "పికప్ లొకేషన్ (GPS లేదా Google Maps లింక్)",
       gpsBtn: "📍 నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి",
-      submitBtn: "🚀 రెస్క్యూ అభ్యర్థన పంపండి",
+      sendBtn: "🚀 రెస్క్యూ అభ్యర్థన పంపండి",
       sendingBtn: "✨ పంపుతున్నాము...",
       waBtn: "💬 WhatsApp లో లొకేషన్ పంపండి",
-      requesterHeading: "రిక్వెస్టర్ ఇంటర్‌ఫేస్ — ఫుడ్ రెస్క్యూ & పికప్",
-      requesterDesc: "ఏజెంట్ పేరు నేరుగా రాసి నిర్ధారించండి, NGO ఎంచుకోండి, NGO లొకేషన్ తీసుకోండి & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
+      reqTitle: "రిక్వెస్టర్ కన్సోల్",
+      reqSubtitle: "ఏజెంట్ పేరు నేరుగా రాసి నిర్ధారించండి, NGO ఎంచుకోండి లేదా NGO లొకేషన్ తీసుకోండి & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
       chatHeader: "🤖 ఆహార్ సహాయ బాట్",
       chatToggle: "💬 సహాయం అడగండి",
       chatPlaceholder: "మీ సందేశం రాయండి...",
@@ -712,56 +691,51 @@
       botTime: "వండిన ఆహారం సురక్షితంగా ఉండటానికి 3–4 గంటల్లోపు పికప్ చేయడం మంచిది.",
       botNgo: "మిగిలిన ఆహారాన్ని దగ్గరలోని NGOలు, ఆశ్రమాలకు లొకేషన్‌తో పాటు అందజేస్తారు.",
       botGps: "దాత ఇంటర్‌ఫేస్‌లో 'నా ప్రస్తుత GPS లొకేషన్ తీసుకోండి' నొక్కి, బ్రౌజర్‌లో లొకేషన్ అనుమతి ఇవ్వండి.",
-      botTeam: "రిక్వెస్టర్ ఇంటర్‌ఫేస్‌లో ఏజెంట్ పేరు రాసి నిర్ధారించండి, NGO ఎంచుకోండి & ఫోటో అప్‌లోడ్ చేయండి.",
+      botTeam: "రిక్వెస్టర్ ఇంటర్‌ఫేస్‌లో ఏజెంట్ పేరు రాసి నిర్ధారించండి, NGO ఎంచుకోండి & ఆహార ఫోటో అప్‌లోడ్ చేయండి.",
       botDefault: "మీ సహకారానికి ధన్యవాదాలు! దాత ఇంటర్‌ఫేస్‌లో వివరాలు పంపండి లేదా WhatsApp ద్వారా లొకేషన్ షేర్ చేయండి.",
       lblFood: "ఆహారం",
-      lblPrepared: "వండిన సమయం",
-      lblLocationCard: "పికప్ లొకేషన్",
+      lblCooked: "వండిన సమయం",
+      lblPickupLoc: "పికప్ లొకేషన్",
       lblAgent: "నిర్ధారించిన ఏజెంట్",
       lblNgo: "NGO పేరు",
-      lblNgoLocation: "NGO లొకేషన్",
-      lblAgentInput: "👤 రెస్క్యూ ఏజెంట్ పేరు రాసి నిర్ధారించండి:",
-      agentPlaceholder: "ఏజెంట్ పేరు రాయండి...",
+      lblNgoLoc: "NGO లొకేషన్",
+      lblAgentBox: "👤 ఏజెంట్ పేరు",
+      agentPh: "రెస్క్యూ ఏజెంట్ పేరు రాయండి...",
       btnConfirmAgent: "✅ ఏజెంట్ నిర్ధారించండి",
-      btnNgoGps: "📍 NGO GPS తీసుకోండి",
-      lblQuickNgo: "🏢 వేగంగా NGO ఎంచుకోండి:",
-      lblCustomNgo: "లేదా NGO పేరు రాయండి:",
+      lblQuickNgo: "🏢 వేగంగా NGO ఎంచుకోండి",
+      customNgoPh: "లేదా NGO పేరు రాయండి...",
       btnSaveNgo: "💾 NGO సేవ్ చేయండి",
-      lblUploadPhoto: "📸 పికప్ పూర్తయింది — ఆహార ఫోటో అప్‌లోడ్ చేయండి:",
-      proofHeading: "✅ ఆహార పికప్ ఫోటో:",
-      openMaps: "📍 Google Maps తెరవండి",
-      notProvided: "ఇవ్వలేదు",
-      unassigned: "ఇంకా నిర్ధారించలేదు",
-      pendingNgo: "ఇంకా ఎంచుకోలేదు",
-      promptNgo: "NGO / షెల్టర్ పేరు రాయండి:",
-      promptNgoLoc: "NGO లొకేషన్ / Google Maps లింక్ రాయండి:",
-      namasteBadge: "🙏 నమస్తే • హృదయపూర్వక కృతజ్ఞతలు",
-      sweetHeading: "నమస్తే! ఇంత మంచి పని చేసినందుకు చాలా ధన్యవాదాలు.",
-      sweetMessage: "మీ మంచి మనసుకు ఆప్యాయమైన నమస్తే. ఆహారం వృథా కాకుండా నిలిపి, ఈ రోజు ఎంతోమంది ఆకలి తీర్చే గొప్ప పని చేశారు.",
-      deliveredTimer: "✅ NGOకు చేరింది",
-      arrivingSoon: "⚡ ~10 నిమిషాల రెస్క్యూ"
+      btnNgoGps: "📍 NGO GPS తీసుకోండి",
+      lblPhoto: "📸 ఆహార పికప్ ఫోటో అప్‌లోడ్ చేయండి:",
+      proofLabel: "✅ ఆహార పికప్ ఫోటో:",
+      openMap: "📍 Google Maps తెరవండి",
+      none: "ఇంకా లేదు",
+      namasteKicker: "నమస్తే • ఆప్యాయమైన కృతజ్ఞతలు",
+      namasteTitle: "నమస్తే! ఇంత మంచి పని చేసినందుకు చాలా ధన్యవాదాలు.",
+      namasteBody: "మీ మంచి మనసుకు హృదయపూర్వక నమస్తే. ఆహారం పంచడం ద్వారా ఈ రోజు ఎంతోమందికి ఆదరణ నిచ్చిన గొప్ప పని చేశారు.",
+      deliveredLabel: "✅ NGOకు చేరింది"
     },
     ur: {
       dir: "rtl",
-      headerBadge: "⚡ 10 منٹ ریسکیو • عطیہ دہندہ اور ریکویسٹر پورٹل",
+      badge: "⚡ 10 منٹ ریسکیو • عطیہ دہندہ اور ریکویسٹر پورٹل",
       title: "🍲 آہار ریسکیو (لائیو فوڈ ریسکیو پورٹل)",
       subtitle: "عطیہ دہندہ انٹرفیس اور ریکویسٹر انٹرفیس",
       langLabel: "اردو / Language / भाषा / భాష:",
       tabDonor: "1. عطیہ دہندہ انٹرفیس",
       tabRequester: "2. ریکویسٹر انٹرفیس",
-      donorHeading: "عطیہ دہندہ انٹرفیس — بچا ہوا کھانا شیئر کریں",
-      etaText: "قریبی ریسکیو ایجنٹ جلد پہنچ کر کھانا ضرورتمندوں تک پہنچاتے ہیں۔",
+      donorTitle: "بچا ہوا کھانا شیئر کریں",
+      etaCopy: "بچا ہوا کھانا جلد ضرورت مندوں تک پہنچانے کا نظام۔",
       lblDonorName: "عطیہ دہندہ / ہال کا نام",
-      lblPhone: "فون نمبر (خفیہ رکھا جاتا ہے)",
+      lblPhone: "فون نمبر (عوامی کارڈ پر خفیہ)",
       lblFoodDetails: "کھانے کی تفصیل اور مقدار",
       lblCookedTime: "کھانا کب تیار کیا گیا تھا؟",
       lblLocation: "پک اپ لوکیشن (GPS یا Google Maps لنک)",
       gpsBtn: "📍 میری موجودہ GPS لوکیشن حاصل کریں",
-      submitBtn: "🚀 ریسکیو درخواست بھیجیں",
+      sendBtn: "🚀 ریسکیو درخواست بھیجیں",
       sendingBtn: "✨ بھیجا جا رہا ہے...",
       waBtn: "💬 WhatsApp پر لوکیشن بھیجیں",
-      requesterHeading: "ریکویسٹر انٹرفیس — فوڈ ریسکیو اور پک اپ",
-      requesterDesc: "ایجنٹ کا نام براہِ راست لکھ کر تصدیق کریں، این جی او چنیں، این جی او لوکیشن لیں اور کھانے کی تصویر اپلوڈ کریں۔",
+      reqTitle: "ریکویسٹر کنسول",
+      reqSubtitle: "ایجنٹ کا نام براہِ راست لکھ کر تصدیق کریں، این جی او چنیں یا این جی او لوکیشن لیں اور کھانے کی تصویر اپلوڈ کریں۔",
       chatHeader: "🤖 آہار مددگار بوٹ",
       chatToggle: "💬 مدد لیں (Bot)",
       chatPlaceholder: "اپنا سوال لکھیں...",
@@ -770,164 +744,126 @@
       botTime: "تیار شدہ کھانا محفوظ رکھنے کے لیے 3 سے 4 گھنٹوں کے اندر پک اپ ہو جانا بہتر ہے۔",
       botNgo: "بچا ہوا کھانا قریبی این جی اوز اور شیلٹرز تک لوکیشن کے ساتھ پہنچایا جاتا ہے۔",
       botGps: "عطیہ دہندہ انٹرفیس میں 'میری موجودہ GPS لوکیشن حاصل کریں' دبائیں اور براؤزر میں لوکیشن کی اجازت دیں۔",
-      botTeam: "ریکویسٹر انٹرفیس سے ایجنٹ کا نام لکھ کر تصدیق کریں، این جی او چنیں اور تصویر اپلوڈ کریں۔",
+      botTeam: "ریکویسٹر انٹرفیس سے ایجنٹ کا نام لکھ کر تصدیق کریں، این جی او چنیں اور کھانے کی تصویر اپلوڈ کریں۔",
       botDefault: "آپ کے تعاون کا شکریہ! عطیہ دہندہ انٹرفیس سے درخواست بھیجیں یا WhatsApp سے لوکیشن شیئر کریں۔",
       lblFood: "کھانا",
-      lblPrepared: "تیار کرنے کا وقت",
-      lblLocationCard: "پک اپ لوکیشن",
+      lblCooked: "تیار کرنے کا وقت",
+      lblPickupLoc: "پک اپ لوکیشن",
       lblAgent: "تصدیق شدہ ایجنٹ",
       lblNgo: "این جی او",
-      lblNgoLocation: "این جی او لوکیشن",
-      lblAgentInput: "👤 ریسکیو ایجنٹ کا نام لکھ کر تصدیق کریں:",
-      agentPlaceholder: "ایجنٹ کا نام لکھیں...",
+      lblNgoLoc: "این جی او لوکیشن",
+      lblAgentBox: "👤 ایجنٹ کا نام",
+      agentPh: "ریسکیو ایجنٹ کا نام لکھیں...",
       btnConfirmAgent: "✅ ایجنٹ کی تصدیق کریں",
-      btnNgoGps: "📍 این جی او GPS لیں",
-      lblQuickNgo: "🏢 فوری این جی او منتخب کریں:",
-      lblCustomNgo: "یا این جی او کا نام لکھیں:",
+      lblQuickNgo: "🏢 فوری این جی او چنیں",
+      customNgoPh: "یا این جی او کا نام لکھیں...",
       btnSaveNgo: "💾 این جی او محفوظ کریں",
-      lblUploadPhoto: "📸 پک اپ مکمل — کھانے کی تصویر اپلوڈ کریں:",
-      proofHeading: "✅ کھانے کی پک اپ تصویر:",
-      openMaps: "📍 Google Maps کھولیں",
-      notProvided: "دستیاب نہیں",
-      unassigned: "تصدیق باقی ہے",
-      pendingNgo: "منتخب نہیں ہوا",
-      promptNgo: "این جی او / شیلٹر کا نام درج کریں:",
-      promptNgoLoc: "این جی او کی لوکیشن / Google Maps لنک درج کریں:",
-      namasteBadge: "🙏 نمسے • تہہِ دل سے شکریہ",
-      sweetHeading: "نمسے! اتنا اچھا اور نیک کام کرنے کا بہت بہت شکریہ۔",
-      sweetMessage: "آپ کے خوبصورت اور رحم دل جذبے کو سلام و نمسے۔ آپ کی اس نیکی سے آج کسی ضرورت مند کو محبت کے ساتھ کھانا ملے گا۔",
-      deliveredTimer: "✅ این جی او کو پہنچا دیا گیا",
-      arrivingSoon: "⚡ ~10 منٹ ریسکیو"
+      btnNgoGps: "📍 این جی او GPS لیں",
+      lblPhoto: "📸 کھانے کی پک اپ تصویر اپلوڈ کریں:",
+      proofLabel: "✅ کھانے کی پک اپ تصویر:",
+      openMap: "📍 Google Maps کھولیں",
+      none: "طے نہیں",
+      namasteKicker: "نمسے • تہہِ دل سے خوش آمدید و شکریہ",
+      namasteTitle: "نمسے! اتنا اچھا اور نیک کام کرنے کا بہت بہت شکریہ۔",
+      namasteBody: "آپ کے خوبصورت اور رحم دل جذبے کو نمسے۔ کھانا بانٹ کر آج آپ نے کسی ضرورت مند کے لیے محبت اور سہارا پیدا کیا ہے۔",
+      deliveredLabel: "✅ این جی او کو پہنچا دیا گیا"
     }
   };
 
-  let currentLang = "en";
-  let donorCountdownSeconds = RESCUE_WINDOW_SECONDS;
-  let donorCountdownInterval = null;
-  let donorHasFinished = false;
+  let lang = "en";
+  let clockSec = RESCUE_SECONDS;
+  let clockTimer = null;
+  let donorDone = false;
 
-  function formatCountdown(totalSeconds) {
-    const safeSec = Math.max(0, Number(totalSeconds) || 0);
-    const mins = Math.floor(safeSec / 60);
-    const secs = safeSec % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  function fmtTime(sec) {
+    const s = Math.max(0, Number(sec) || 0);
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   }
 
-  function startDonorCountdown() {
-    donorCountdownSeconds = RESCUE_WINDOW_SECONDS;
-    const clockEl = document.getElementById("liveDispatchClock");
-    if (clockEl) {
-      clockEl.textContent = `⏱️ ${formatCountdown(donorCountdownSeconds)}`;
-    }
-    if (donorCountdownInterval) {
-      clearInterval(donorCountdownInterval);
-    }
-    donorCountdownInterval = setInterval(function() {
-      if (donorCountdownSeconds > 0) {
-        donorCountdownSeconds -= 1;
-      }
-      if (clockEl) {
-        clockEl.textContent = `⏱️ ${formatCountdown(donorCountdownSeconds)}`;
-      }
+  function startClock() {
+    clockSec = RESCUE_SECONDS;
+    const el = document.getElementById("donorClock");
+    if (el) el.textContent = `⏱️ ${fmtTime(clockSec)}`;
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = setInterval(function() {
+      if (clockSec > 0) clockSec -= 1;
+      if (el) el.textContent = `⏱️ ${fmtTime(clockSec)}`;
     }, 1000);
   }
 
-  function getRemainingSecondsForDoc(createdAt) {
-    if (!createdAt || typeof createdAt.toMillis !== "function") {
-      return RESCUE_WINDOW_SECONDS;
-    }
-    const elapsedSeconds = Math.floor((Date.now() - createdAt.toMillis()) / 1000);
-    return Math.max(0, RESCUE_WINDOW_SECONDS - elapsedSeconds);
-  }
-
-  function pickTimeWindow(val, btnEl) {
+  function pickSlot(val, btn) {
     document.getElementById("cookedTime").value = val;
-    document.querySelectorAll("#timeChips .time-chip").forEach(function(el) {
-      el.classList.remove("active");
-    });
-    if (btnEl) btnEl.classList.add("active");
+    document.querySelectorAll("#timeSlots .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
   }
 
-  function setLanguage(lang) {
-    currentLang = TRANSLATIONS[lang] ? lang : "en";
-    const t = TRANSLATIONS[currentLang];
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = t.dir || "ltr";
+  function setLanguage(code) {
+    lang = I18N[code] ? code : "en";
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
 
-    document.getElementById("headerBadge").textContent = t.headerBadge;
+    document.getElementById("headerBadge").textContent = t.badge;
     document.getElementById("mainTitle").textContent = t.title;
     document.getElementById("mainSubtitle").textContent = t.subtitle;
     document.getElementById("langLabel").textContent = t.langLabel;
-    document.getElementById("tabBtnDonor").textContent = t.tabDonor;
-    document.getElementById("tabBtnRequester").textContent = t.tabRequester;
+    document.getElementById("btnTabDonor").textContent = t.tabDonor;
+    document.getElementById("btnTabRequester").textContent = t.tabRequester;
 
-    document.getElementById("donorHeading").textContent = t.donorHeading;
-    document.getElementById("etaText").textContent = t.etaText;
+    document.getElementById("donorTitle").textContent = t.donorTitle;
+    document.getElementById("etaCopy").textContent = t.etaCopy;
     document.getElementById("lblDonorName").textContent = t.lblDonorName;
     document.getElementById("lblPhone").textContent = t.lblPhone;
     document.getElementById("lblFoodDetails").textContent = t.lblFoodDetails;
     document.getElementById("lblCookedTime").textContent = t.lblCookedTime;
     document.getElementById("lblLocation").textContent = t.lblLocation;
     document.getElementById("gpsBtn").textContent = t.gpsBtn;
-    document.getElementById("submitBtn").textContent = t.submitBtn;
+    document.getElementById("sendBtn").textContent = t.sendBtn;
     document.getElementById("waLink").textContent = t.waBtn;
 
-    document.getElementById("requesterHeading").textContent = t.requesterHeading;
-    document.getElementById("requesterDesc").textContent = t.requesterDesc;
+    document.getElementById("reqTitle").textContent = t.reqTitle;
+    document.getElementById("reqSubtitle").textContent = t.reqSubtitle;
 
     document.getElementById("chatHeader").textContent = t.chatHeader;
     document.getElementById("chatToggleBtn").textContent = t.chatToggle;
     document.getElementById("chatInput").placeholder = t.chatPlaceholder;
     document.getElementById("chatSendBtn").textContent = t.chatSend;
 
-    const initialBotMsg = document.getElementById("botInitialMsg");
-    if (initialBotMsg) {
-      initialBotMsg.textContent = t.botGreeting;
-    }
+    const initMsg = document.getElementById("botInitialMsg");
+    if (initMsg) initMsg.textContent = t.botGreeting;
 
-    if (donorHasFinished) {
-      renderSweetThankYou();
-    }
-
-    if (typeof window.rerenderSnapshots === "function") {
-      window.rerenderSnapshots();
-    }
+    if (donorDone) paintNamasteCard();
+    if (typeof window.rerenderSnapshots === "function") window.rerenderSnapshots();
   }
 
-  function showTab(tabId, btn) {
-    document.querySelectorAll('.tab-section').forEach(function(el) { el.classList.add('hidden'); });
-    document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
-    document.getElementById(tabId).classList.remove('hidden');
-    if (btn) {
-      btn.classList.add('active');
-    } else {
-      const map = { donor: "tabBtnDonor", requester: "tabBtnRequester" };
-      const targetBtn = document.getElementById(map[tabId]);
-      if (targetBtn) targetBtn.classList.add('active');
-    }
+  function showMode(mode, btn) {
+    document.getElementById("donorView").classList.toggle("hidden", mode !== "donor");
+    document.getElementById("requesterView").classList.toggle("hidden", mode !== "requester");
+    document.getElementById("btnTabDonor").classList.toggle("active", mode === "donor");
+    document.getElementById("btnTabRequester").classList.toggle("active", mode === "requester");
+    if (btn) btn.classList.add("active");
   }
 
   function updateWhatsAppLink() {
-    var name = document.getElementById('donorName').value || "Donor";
-    var food = document.getElementById('foodDetails').value || "Surplus Food";
-    var loc = document.getElementById('location').value || "";
-    var msg = encodeURIComponent("Hello Aahaar-Rescue Team! Food pickup request from " + name + ": " + food + ". Location: " + loc);
-    document.getElementById('waLink').href = "https://wa.me/?text=" + msg;
+    const name = document.getElementById("donorName").value || "Donor";
+    const food = document.getElementById("foodDetails").value || "Surplus Food";
+    const loc = document.getElementById("location").value || "";
+    const msg = encodeURIComponent("Hello Aahaar-Rescue Team! Food pickup request from " + name + ": " + food + ". Location: " + loc);
+    document.getElementById("waLink").href = "https://wa.me/?text=" + msg;
   }
 
   function getGPS() {
     if (!navigator.geolocation) {
-      document.getElementById('location').value = "Hyderabad, Telangana";
+      document.getElementById("location").value = "Hyderabad, Telangana";
       updateWhatsAppLink();
       return;
     }
-    document.getElementById('location').value = "Detecting GPS...";
+    document.getElementById("location").value = "Detecting GPS...";
     navigator.geolocation.getCurrentPosition(function(pos) {
-      var mapsUrl = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
-      document.getElementById('location').value = mapsUrl;
+      document.getElementById("location").value = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
       updateWhatsAppLink();
     }, function() {
-      document.getElementById('location').value = "https://www.google.com/maps?q=17.3850,78.4867";
+      document.getElementById("location").value = "https://www.google.com/maps?q=17.3850,78.4867";
       updateWhatsAppLink();
       alert("Browser blocked GPS, so default Hyderabad location link was added!");
     });
@@ -941,76 +877,76 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderSweetThankYou() {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-    const box = document.getElementById("donorSweetDone");
-    box.innerHTML = `
-      <div class="namaste-seal">${escapeHtml(t.namasteBadge)}</div>
-      <h2>${escapeHtml(t.sweetHeading)}</h2>
-      <p>${escapeHtml(t.sweetMessage)}</p>
+  function paintNamasteCard() {
+    const t = I18N[lang] || I18N.en;
+    const screen = document.getElementById("donorNamasteScreen");
+    screen.innerHTML = `
+      <div class="namaste-emblem">🙏</div>
+      <div class="namaste-kicker">${escapeHtml(t.namasteKicker)}</div>
+      <h2>${escapeHtml(t.namasteTitle)}</h2>
+      <p>${escapeHtml(t.namasteBody)}</p>
     `;
   }
 
-  function stopDonorWithSweetMessage() {
-    donorHasFinished = true;
-    document.getElementById("donorFormCard").classList.add("hidden");
-    const box = document.getElementById("donorSweetDone");
-    box.classList.remove("hidden");
-    renderSweetThankYou();
+  function finishDonorFlow() {
+    donorDone = true;
+    document.getElementById("donorFormPanel").classList.add("hidden");
+    const screen = document.getElementById("donorNamasteScreen");
+    screen.classList.remove("hidden");
+    paintNamasteCard();
   }
 
-  document.getElementById('donorName').addEventListener('input', updateWhatsAppLink);
-  document.getElementById('foodDetails').addEventListener('input', updateWhatsAppLink);
-  document.getElementById('location').addEventListener('input', updateWhatsAppLink);
+  document.getElementById("donorName").addEventListener("input", updateWhatsAppLink);
+  document.getElementById("foodDetails").addEventListener("input", updateWhatsAppLink);
+  document.getElementById("location").addEventListener("input", updateWhatsAppLink);
 
   function toggleChat() {
-    var box = document.getElementById('chatBox');
-    box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    const box = document.getElementById("chatBox");
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
   }
 
   function handleKeyPress(e) {
-    if (e.key === 'Enter') sendMessage();
+    if (e.key === "Enter") sendMessage();
   }
 
   function sendMessage() {
-    var input = document.getElementById('chatInput');
-    var text = input.value.trim();
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
     if (!text) return;
 
-    var container = document.getElementById('chatMessages');
-    var userMsg = document.createElement('div');
-    userMsg.className = 'msg user-msg';
-    userMsg.textContent = text;
-    container.appendChild(userMsg);
-    input.value = '';
-    container.scrollTop = container.scrollHeight;
+    const list = document.getElementById("chatMessages");
+    const u = document.createElement("div");
+    u.className = "msg user-msg";
+    u.textContent = text;
+    list.appendChild(u);
+    input.value = "";
+    list.scrollTop = list.scrollHeight;
 
     setTimeout(function() {
-      var botMsg = document.createElement('div');
-      botMsg.className = 'msg bot-msg';
-      botMsg.textContent = getBotResponse(text);
-      container.appendChild(botMsg);
-      container.scrollTop = container.scrollHeight;
-    }, 350);
+      const b = document.createElement("div");
+      b.className = "msg bot-msg";
+      b.textContent = getBotReply(text);
+      list.appendChild(b);
+      list.scrollTop = list.scrollHeight;
+    }, 300);
   }
 
-  function getBotResponse(q) {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+  function getBotReply(q) {
+    const t = I18N[lang] || I18N.en;
     q = q.toLowerCase();
-    if (q.includes('time') || q.includes('expire') || q.includes('hours') || q.includes('safe') || q.includes('समय') || q.includes('وقت')) {
+    if (q.includes("time") || q.includes("expire") || q.includes("hours") || q.includes("safe") || q.includes("समय") || q.includes("وقت")) {
       return t.botTime;
-    } else if (q.includes('ngo') || q.includes('where') || q.includes('destination') || q.includes('कहाँ') || q.includes('ఎక్కడ') || q.includes('کہاں')) {
+    } else if (q.includes("ngo") || q.includes("where") || q.includes("destination") || q.includes("कहाँ") || q.includes("ఎక్కడ") || q.includes("کہاں")) {
       return t.botNgo;
-    } else if (q.includes('gps') || q.includes('location') || q.includes('लोकेशन') || q.includes('లొకేషన్') || q.includes('لوکیشن')) {
+    } else if (q.includes("gps") || q.includes("location") || q.includes("लोकेशन") || q.includes("లొకేషన్") || q.includes("لوکیشن")) {
       return t.botGps;
-    } else if (q.includes('team') || q.includes('agent') || q.includes('volunteer') || q.includes('टीम') || q.includes('ఏజెంట్') || q.includes('ٹیم')) {
+    } else if (q.includes("team") || q.includes("agent") || q.includes("volunteer") || q.includes("टीम") || q.includes("ఏజెంట్") || q.includes("ٹیم")) {
       return t.botTeam;
-    } else {
-      return t.botDefault;
     }
+    return t.botDefault;
   }
 
-  startDonorCountdown();
+  startClock();
   setLanguage("en");
 </script>
 
@@ -1043,13 +979,13 @@
   let latestDocs = [];
 
   window.submitRequest = async function() {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-    const btn = document.getElementById('submitBtn');
-    const donorName = document.getElementById('donorName').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const foodDetails = document.getElementById('foodDetails').value.trim();
-    const cookedTime = document.getElementById('cookedTime').value.trim();
-    const location = document.getElementById('location').value.trim();
+    const t = I18N[lang] || I18N.en;
+    const btn = document.getElementById("sendBtn");
+    const donorName = document.getElementById("donorName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const foodDetails = document.getElementById("foodDetails").value.trim();
+    const cookedTime = document.getElementById("cookedTime").value.trim();
+    const location = document.getElementById("location").value.trim();
 
     if (!donorName || !foodDetails) {
       alert("Please enter Donor Name and Food Details.");
@@ -1074,25 +1010,25 @@
         createdAt: serverTimestamp()
       });
 
-      startDonorCountdown();
-      stopDonorWithSweetMessage();
-      document.getElementById('donorName').value = "";
-      document.getElementById('phone').value = "";
-      document.getElementById('foodDetails').value = "";
+      startClock();
+      finishDonorFlow();
+      document.getElementById("donorName").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("foodDetails").value = "";
       updateWhatsAppLink();
     } catch (e) {
       alert("Cloud Error: " + e.message);
       btn.disabled = false;
-      setLanguage(currentLang);
+      setLanguage(lang);
     }
   };
 
-  window.confirmAgentDirect = async function(id) {
-    const inputEl = document.getElementById(`agent-input-${id}`);
-    const agent = inputEl ? inputEl.value.trim() : "";
+  window.confirmAgentNow = async function(id) {
+    const el = document.getElementById(`agent-input-${id}`);
+    const agent = el ? el.value.trim() : "";
     if (!agent) {
       alert("Please enter the agent name first.");
-      if (inputEl) inputEl.focus();
+      if (el) el.focus();
       return;
     }
     try {
@@ -1106,217 +1042,193 @@
     }
   };
 
-  window.selectQuickNgo = function(id, ngoName, chipEl) {
+  window.pickNgoChip = function(id, ngoName, btn) {
     const input = document.getElementById(`ngo-input-${id}`);
-    if (input) {
-      input.value = ngoName;
-    }
-    const parent = chipEl ? chipEl.parentElement : null;
-    if (parent) {
-      parent.querySelectorAll(".ngo-chip").forEach(function(c) { c.classList.remove("active"); });
-      chipEl.classList.add("active");
+    if (input) input.value = ngoName;
+    if (btn && btn.parentElement) {
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
     }
   };
 
-  window.saveSelectedNgo = async function(id) {
+  window.saveNgoNow = async function(id) {
     const input = document.getElementById(`ngo-input-${id}`);
     const ngoName = input ? input.value.trim() : "";
     if (!ngoName) {
-      alert("Please pick or enter an NGO name first.");
+      alert("Please choose or type an NGO name first.");
       return;
     }
     try {
-      await updateDoc(doc(db, "food_requests", id), {
-        ngoName
-      });
-      alert(`🏢 Saved NGO: ${ngoName}`);
+      await updateDoc(doc(db, "food_requests", id), { ngoName });
+      alert(`🏢 NGO saved: ${ngoName}`);
     } catch (e) {
       alert("Failed to save NGO: " + e.message);
     }
   };
 
-  window.captureNgoGPS = async function(id) {
+  window.detectNgoGps = async function(id) {
     if (!navigator.geolocation) {
-      const fallbackLoc = "https://www.google.com/maps?q=17.3850,78.4867";
-      await updateDoc(doc(db, "food_requests", id), { ngoLocation: fallbackLoc });
+      await updateDoc(doc(db, "food_requests", id), { ngoLocation: "https://www.google.com/maps?q=17.3850,78.4867" });
+      alert("📍 Default Hyderabad NGO GPS saved.");
       return;
     }
     navigator.geolocation.getCurrentPosition(async function(pos) {
-      const mapsUrl = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+      const url = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
       try {
-        await updateDoc(doc(db, "food_requests", id), { ngoLocation: mapsUrl });
+        await updateDoc(doc(db, "food_requests", id), { ngoLocation: url });
         alert("📍 Destination NGO GPS saved!");
       } catch (e) {
         alert("Failed to save NGO GPS: " + e.message);
       }
     }, async function() {
-      const fallbackLoc = "https://www.google.com/maps?q=17.3850,78.4867";
-      await updateDoc(doc(db, "food_requests", id), { ngoLocation: fallbackLoc });
-      alert("Browser blocked GPS; default Hyderabad NGO location link saved.");
+      await updateDoc(doc(db, "food_requests", id), { ngoLocation: "https://www.google.com/maps?q=17.3850,78.4867" });
+      alert("Browser blocked GPS; default Hyderabad NGO location saved.");
     });
   };
 
-  window.uploadProof = function(id, input) {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+  window.uploadFoodPhoto = function(id, input) {
+    const t = I18N[lang] || I18N.en;
     const file = input.files && input.files[0];
     if (!file) return;
 
     const existing = latestDocs.find(function(item) { return item.id === id; });
     const ngoInput = document.getElementById(`ngo-input-${id}`);
-    const typedNgo = ngoInput ? ngoInput.value.trim() : "";
-    const currentNgo = typedNgo || (existing && existing.data ? existing.data.ngoName : "");
-    const ngo = currentNgo || prompt(t.promptNgo);
-    if (!ngo) return;
-
-    const currentNgoLoc = existing && existing.data ? existing.data.ngoLocation : "";
-    const ngoLoc = prompt(t.promptNgoLoc, currentNgoLoc || "") || currentNgoLoc || "";
+    const ngo = (ngoInput && ngoInput.value.trim()) || (existing && existing.data && existing.data.ngoName) || "";
+    const ngoLoc = (existing && existing.data && existing.data.ngoLocation) || "";
 
     const reader = new FileReader();
-    reader.onload = function(event) {
+    reader.onload = function(ev) {
       const img = new Image();
       img.onload = async function() {
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         const maxWidth = 600;
         const scale = img.width > maxWidth ? maxWidth / img.width : 1;
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
+        const compressed = canvas.toDataURL("image/jpeg", 0.7);
 
         try {
           await updateDoc(doc(db, "food_requests", id), {
             status: "Delivered",
             ngoName: ngo,
             ngoLocation: ngoLoc,
-            photoUrl: compressedBase64
+            photoUrl: compressed
           });
-          alert("📸 Food photo & NGO delivery details updated!");
+          alert("📸 Food pickup photo uploaded!");
         } catch (e) {
           alert("Photo upload error: " + e.message);
         }
       };
-      img.src = event.target.result;
+      img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   };
 
-  function formatLocation(locValue, t) {
-    if (!locValue) return escapeHtml(t.notProvided);
-    return /^https?:\/\//i.test(locValue)
-      ? `<a href="${escapeHtml(locValue)}" target="_blank" rel="noopener noreferrer">${t.openMaps}</a>`
-      : escapeHtml(locValue);
+  function renderMapLink(val, t) {
+    if (!val) return escapeHtml(t.none);
+    return /^https?:\/\//i.test(val)
+      ? `<a href="${escapeHtml(val)}" target="_blank" rel="noopener noreferrer">${t.openMap}</a>`
+      : escapeHtml(val);
   }
 
-  function renderTimerBadge(safeStatus, createdAt, t) {
-    if (safeStatus === "Delivered") {
-      return `<span class="timer-pill done">${escapeHtml(t.deliveredTimer)}</span>`;
+  function renderTimer(status, createdAt, t) {
+    if (status === "Delivered") {
+      return `<span class="timer-tag">${escapeHtml(t.deliveredLabel)}</span>`;
     }
-    const remaining = getRemainingSecondsForDoc(createdAt);
-    if (remaining > 0) {
-      return `<span class="timer-pill" data-created-ms="${createdAt && typeof createdAt.toMillis === 'function' ? createdAt.toMillis() : ''}">⏱️ ${formatCountdown(remaining)}</span>`;
+    if (createdAt && typeof createdAt.toMillis === "function") {
+      const elapsed = Math.floor((Date.now() - createdAt.toMillis()) / 1000);
+      const rem = Math.max(0, RESCUE_SECONDS - elapsed);
+      return `<span class="timer-tag" data-created-ms="${createdAt.toMillis()}">⏱️ ${fmtTime(rem)}</span>`;
     }
-    return `<span class="timer-pill">${escapeHtml(t.arrivingSoon)}</span>`;
+    return `<span class="timer-tag">⏱️ ${fmtTime(RESCUE_SECONDS)}</span>`;
   }
 
-  function renderRequests(docsList) {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-    const requesterList = document.getElementById('requesterList');
-    requesterList.innerHTML = "";
+  function renderRequesterCards(items) {
+    const t = I18N[lang] || I18N.en;
+    const box = document.getElementById("requesterCards");
+    box.innerHTML = "";
 
-    if (!docsList || docsList.length === 0) {
-      requesterList.innerHTML = "<div class='card'>No requests yet. Submit one in the Donor Interface!</div>";
+    if (!items || items.length === 0) {
+      box.innerHTML = "<div class='panel'>No food requests yet.</div>";
       return;
     }
 
-    docsList.forEach(function(item) {
-      const data = item.data;
+    items.forEach(function(item) {
+      const d = item.data;
       const id = item.id;
-      const safeName = escapeHtml(data.donorName);
-      const safeFood = escapeHtml(data.foodDetails);
-      const safeTime = escapeHtml(data.cookedTime || t.notProvided);
-      const safeAgent = escapeHtml(data.agentName || t.unassigned);
-      const rawAgentValue = escapeHtml(data.agentName || "");
-      const safeNGO = escapeHtml(data.ngoName || t.pendingNgo);
-      const rawNGOValue = escapeHtml(data.ngoName || "");
-      const safeStatus = ["Pending", "Confirmed", "Delivered"].includes(data.status) ? data.status : "Pending";
-      const safePhoto = data.photoUrl && data.photoUrl.startsWith("data:image/") ? data.photoUrl : "";
+      const safeStatus = ["Pending", "Confirmed", "Delivered"].includes(d.status) ? d.status : "Pending";
+      const safePhoto = d.photoUrl && d.photoUrl.startsWith("data:image/") ? d.photoUrl : "";
 
-      const pickupMapLink = formatLocation(data.location, t);
-      const ngoMapLink = formatLocation(data.ngoLocation, t);
-      const timerBadgeHtml = renderTimerBadge(safeStatus, data.createdAt, t);
-
-      const quickNgoButtonsHtml = QUICK_NGOS.map(function(ngoOption) {
-        const isActive = data.ngoName === ngoOption ? "active" : "";
-        return `<button type="button" class="ngo-chip ${isActive}" onclick="selectQuickNgo('${id}', '${escapeHtml(ngoOption)}', this)">${escapeHtml(ngoOption)}</button>`;
+      const chipsHtml = NGO_CHOICES.map(function(name) {
+        const active = d.ngoName === name ? "active" : "";
+        return `<button type="button" class="pill-btn ${active}" onclick="pickNgoChip('${id}', '${escapeHtml(name)}', this)">${escapeHtml(name)}</button>`;
       }).join("");
 
-      requesterList.innerHTML += `
-        <div class="requester-card">
-          <div class="card-top-row">
-            <span class="badge ${safeStatus}">${safeStatus}</span>
-            ${timerBadgeHtml}
+      box.innerHTML += `
+        <div class="req-card">
+          <div class="req-head">
+            <span class="status-pill ${safeStatus}">${safeStatus}</span>
+            ${renderTimer(safeStatus, d.createdAt, t)}
           </div>
-          <h3>${safeName}</h3>
-          <div class="meta-grid">
-            <p><strong>${t.lblFood}:</strong> ${safeFood}</p>
-            <p><strong>${t.lblPrepared}:</strong> ${safeTime}</p>
-            <p><strong>${t.lblLocationCard}:</strong> ${pickupMapLink}</p>
-            <p><strong>${t.lblAgent}:</strong> ${safeAgent}</p>
-            <p><strong>${t.lblNgo}:</strong> ${safeNGO}</p>
-            <p><strong>${t.lblNgoLocation}:</strong> ${ngoMapLink}</p>
+          <h3>${escapeHtml(d.donorName)}</h3>
+
+          <div class="info-list">
+            <p><strong>${t.lblFood}:</strong> ${escapeHtml(d.foodDetails)}</p>
+            <p><strong>${t.lblCooked}:</strong> ${escapeHtml(d.cookedTime || t.none)}</p>
+            <p><strong>${t.lblPickupLoc}:</strong> ${renderMapLink(d.location, t)}</p>
+            <p><strong>${t.lblAgent}:</strong> ${escapeHtml(d.agentName || t.none)}</p>
+            <p><strong>${t.lblNgo}:</strong> ${escapeHtml(d.ngoName || t.none)}</p>
+            <p><strong>${t.lblNgoLoc}:</strong> ${renderMapLink(d.ngoLocation, t)}</p>
           </div>
 
-          <div class="action-box">
-            <label for="agent-input-${id}" style="margin-top:0;">${t.lblAgentInput}</label>
-            <div class="inline-assign">
-              <input type="text" id="agent-input-${id}" value="${rawAgentValue}" placeholder="${escapeHtml(t.agentPlaceholder)}" />
-              <button type="button" class="btn btn-confirm" onclick="confirmAgentDirect('${id}')">${t.btnConfirmAgent}</button>
-            </div>
+          <div class="assign-bar">
+            <label for="agent-input-${id}" style="margin:0;width:100%;">${t.lblAgentBox}</label>
+            <input type="text" id="agent-input-${id}" value="${escapeHtml(d.agentName || "")}" placeholder="${escapeHtml(t.agentPh)}" />
+            <button type="button" class="btn btn-green" onclick="confirmAgentNow('${id}')">${t.btnConfirmAgent}</button>
           </div>
 
-          <div class="action-box">
+          <div class="ngo-box">
             <label style="margin-top:0;">${t.lblQuickNgo}</label>
-            <div class="chip-row">${quickNgoButtonsHtml}</div>
-            <label for="ngo-input-${id}">${t.lblCustomNgo}</label>
-            <div class="inline-assign">
-              <input type="text" id="ngo-input-${id}" value="${rawNGOValue}" placeholder="e.g., Robin Hood Army" />
-              <button type="button" class="btn btn-confirm" onclick="saveSelectedNgo('${id}')">${t.btnSaveNgo}</button>
+            <div class="ngo-row">${chipsHtml}</div>
+            <div class="assign-bar" style="margin-bottom:8px;background:#ffffff;">
+              <input type="text" id="ngo-input-${id}" value="${escapeHtml(d.ngoName || "")}" placeholder="${escapeHtml(t.customNgoPh)}" />
+              <button type="button" class="btn btn-green" onclick="saveNgoNow('${id}')">${t.btnSaveNgo}</button>
             </div>
-            <button type="button" class="btn btn-location" onclick="captureNgoGPS('${id}')">${t.btnNgoGps}</button>
+            <button type="button" class="btn btn-gps" onclick="detectNgoGps('${id}')">${t.btnNgoGps}</button>
           </div>
 
-          <label for="file-${id}" style="margin-top:12px;">${t.lblUploadPhoto}</label>
-          <input type="file" id="file-${id}" accept="image/*" capture="environment" onchange="uploadProof('${id}', this)" />
-          ${safePhoto ? `<p style="margin-top:10px;"><strong>${t.proofHeading}</strong></p><img src="${safePhoto}" alt="Pickup proof" class="proof-img" />` : ""}
+          <label for="photo-${id}">${t.lblPhoto}</label>
+          <input type="file" id="photo-${id}" accept="image/*" capture="environment" onchange="uploadFoodPhoto('${id}', this)" />
+          ${safePhoto ? `<p style="margin-top:10px;"><strong>${t.proofLabel}</strong></p><img src="${safePhoto}" alt="Food pickup proof" class="proof-photo" />` : ""}
         </div>
       `;
     });
   }
 
   setInterval(function() {
-    document.querySelectorAll(".timer-pill[data-created-ms]").forEach(function(el) {
-      const createdMs = Number(el.getAttribute("data-created-ms"));
-      if (!createdMs) return;
-      const elapsedSec = Math.floor((Date.now() - createdMs) / 1000);
-      const remSec = Math.max(0, RESCUE_WINDOW_SECONDS - elapsedSec);
-      el.textContent = `⏱️ ${formatCountdown(remSec)}`;
+    document.querySelectorAll(".timer-tag[data-created-ms]").forEach(function(el) {
+      const ms = Number(el.getAttribute("data-created-ms"));
+      if (!ms) return;
+      const rem = Math.max(0, RESCUE_SECONDS - Math.floor((Date.now() - ms) / 1000));
+      el.textContent = `⏱️ ${fmtTime(rem)}`;
     });
   }, 1000);
 
   window.rerenderSnapshots = function() {
-    renderRequests(latestDocs);
+    renderRequesterCards(latestDocs);
   };
 
   const q = query(collection(db, "food_requests"), orderBy("createdAt", "desc"));
-  onSnapshot(q, function(snapshot) {
+  onSnapshot(q, function(snap) {
     latestDocs = [];
-    snapshot.forEach(function(docSnap) {
+    snap.forEach(function(docSnap) {
       latestDocs.push({ id: docSnap.id, data: docSnap.data() });
     });
-    renderRequests(latestDocs);
+    renderRequesterCards(latestDocs);
   }, function(err) {
-    document.getElementById('requesterList').innerHTML = `<div class="card">Error loading requests: ${escapeHtml(err.message)}</div>`;
+    document.getElementById("requesterCards").innerHTML = `<div class="panel">Error loading requests: ${escapeHtml(err.message)}</div>`;
   });
 </script>
 </body>
