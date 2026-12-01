@@ -4,9 +4,9 @@
 
 https://sania886887-jpg.github.io/aahar_rescue_p/
 
-## live website
+## live website for project explanation
 
-C:/Users/Dell/OneDrive/Documents/Custom Office Templates/Aahaar-Rescue-Video-Demo.html
+https://Users/Dell/OneDrive/Documents/Custom Office Templates/Aahaar-Rescue-Video-Demo.html
 
 ## Main user flow
 
