@@ -6,7 +6,7 @@ https://sania886887-jpg.github.io/aahar_rescue_p/
 
 ## live website for project explanation
 
-https://Users/Dell/OneDrive/Documents/Custom Office Templates/Aahaar-Rescue-Video-Demo.html
+https://1drv.ms/u/c/79D62F56110B3521/IQC-qpAFaFbeQ46VARdyZe2rAUH-4-LPflhXSBjkMlfx1GY
 
 ## Main user flow
 
