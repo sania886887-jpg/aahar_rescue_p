@@ -6,7 +6,7 @@ https://sania886887-jpg.github.io/aahar_rescue_p/
 
 ## live website for project explanation
 
-https://1drv.ms/u/c/79D62F56110B3521/IQC-qpAFaFbeQ46VARdyZe2rAUH-4-LPflhXSBjkMlfx1GY
+https://1drv.ms/v/c/79D62F56110B3521/IQDBzYNYrn5ZT5MCHXY2SFgIAUJ5PpT2Pvg_w0ZPZ9h7y2I
 
 ## Main user flow
 
